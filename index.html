@@ -291,10 +291,19 @@ create policy "project_hub_anon_all" on public.project_hub
    const dot=$('serverDot'),label=$('serverLabel');
    if(dot)dot.classList.toggle('online',online);
    if(label)label.textContent=online?'Server terhubung':'Server offline';
+   if(!online)checkSb();
    const fd=$('fileServerDot'),fl=$('fileServerLabel');
    if(fd)fd.classList.toggle('online',online);
    if(fl)fl.textContent=online?'Terhubung ke penyimpanan server':'Server tidak terhubung';
  };
+ async function checkSb(){
+   let ok=false;
+   try{await sb('{t}?select=id&limit=1');ok=true}catch(e){}
+   if(serverOnline)return;
+   const d=$('serverDot'),l=$('serverLabel');
+   if(d)d.classList.toggle('online',ok);
+   if(l)l.textContent=ok?'Supabase terhubung':'Server offline';
+ }
  async function loadServerProjects(){
    try{
      const r=await fetch(API+'/projects',{cache:'no-store'});
@@ -372,7 +381,7 @@ create policy "project_hub_anon_all" on public.project_hub
   else{const w=window.open('','_blank');if(!w){toast('Pop-up diblokir. Izinkan pop-up lalu coba lagi');return}w.document.write(repHtml(D));w.document.close();w.print()}
   toast('Laporan PDF dibuat')};
  /* ===== LOGIN, PENGGUNA, SUPABASE ===== */
- const SEED={nik:'superuser',name:'Super User',role:'superuser',salt:'0b09f078091c2cf1e3a0b2768e648982',hash:'2b16f5f56df7d2d0a5787460a3e84bc4ed74974b860909ccc4873b6a809f7e2f'};
+ const SEED={nik:'superadmin',name:'Super Admin',role:'superuser',salt:'92f7d2abdc9217b3071b66cd8ee347a7',hash:'e8c99a313a86c16a0c274bf1c1b1d0f9c6e73978748740ab589b81ec414c9a44'};
  const ROLE={superuser:'Superuser',admin:'Admin/Manajemen',viewer:'Anggota/Karyawan (hanya lihat)'};
  const P64=[];for(let n=2;P64.length<64;n++)if(P64.every(q=>n%q))P64.push(n);
  const K256=P64.map(q=>Math.cbrt(q)%1*4294967296>>>0),H256=P64.slice(0,8).map(q=>Math.sqrt(q)%1*4294967296>>>0);
@@ -387,7 +396,7 @@ create policy "project_hub_anon_all" on public.project_hub
  const enc=t=>new TextEncoder().encode(t),hex=u=>[...u].map(x=>x.toString(16).padStart(2,'0')).join('');
  const rnd=n=>{const a=new Uint8Array(n);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else a.forEach((_,i)=>a[i]=Math.random()*256);return hex(a)};
  function kdf(pw,salt){const sb=enc(salt);let h=sha256(enc(salt+pw));for(let i=0;i<10000;i++){const x=new Uint8Array(h.length+sb.length);x.set(h);x.set(sb,h.length);h=sha256(x)}return hex(h)}
- const getUsers=()=>{let a=[];try{a=JSON.parse(store.get('projectHubUsers')||'[]')}catch(e){}if(!Array.isArray(a))a=[];if(!a.some(u=>u.nik===SEED.nik))a.unshift({...SEED});return a};
+ const getUsers=()=>{let a=[];try{a=JSON.parse(store.get('projectHubUsers')||'[]')}catch(e){}if(!Array.isArray(a))a=[];a=a.filter(u=>u.nik!=='superuser');if(!a.some(u=>u.nik===SEED.nik))a.unshift({...SEED});return a};
  const putUsers=a=>store.set('projectHubUsers',JSON.stringify(a));
  const AK='projectHubAuth',getA=()=>{try{return JSON.parse(store.get(AK)||'{}')}catch(e){return{}}};
  const lockLeft=k=>{const a=getA()[k];return a&&a.until>Date.now()?Math.ceil((a.until-Date.now())/1000):0};
@@ -431,7 +440,7 @@ create policy "project_hub_anon_all" on public.project_hub
  async function sb(path,opt={}){const c=sbRead(),r=await fetch(c.url+'/rest/v1/'+path.replace('{t}',c.table),{...opt,headers:{apikey:c.key,...(c.key.startsWith('sb_')?{}:{Authorization:'Bearer '+c.key}),'Content-Type':'application/json',...(opt.headers||{})}});if(!r.ok){const t=await r.text();throw new Error('HTTP '+r.status+(r.status===404?' (tabel belum dibuat, jalankan SQL di bawah)':'')+' '+t.slice(0,100))}return r.status===204?null:r.json().catch(()=>null)}
  const sbDo=async(label,fn)=>{try{sbMsg(label+'...');await fn()}catch(e){sbMsg(/Failed to fetch|NetworkError/.test(e.message)?'Gagal terhubung. Periksa URL dan koneksi internet.':e.message,1)}};
  $('sbSave').onclick=()=>{try{store.set(SBK,JSON.stringify(sbRead()));sbMsg('Pengaturan Supabase disimpan di perangkat ini.')}catch(e){sbMsg(e.message,1)}};
- $('sbTest').onclick=()=>sbDo('Menguji koneksi',async()=>{await sb('{t}?select=id&limit=1');sbMsg('✓ Terhubung ke Supabase dan tabel ditemukan.')});
+ $('sbTest').onclick=()=>sbDo('Menguji koneksi',async()=>{checkSb();await sb('{t}?select=id&limit=1');sbMsg('✓ Terhubung ke Supabase dan tabel ditemukan.')});
  $('sbPush').onclick=()=>sbDo('Mengirim data',async()=>{const now=new Date().toISOString();await sb('{t}?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(projects.map(x=>({id:x.id,data:x,updated_at:now})))});sbMsg('✓ '+projects.length+' proyek dikirim ke Supabase.')});
  $('sbPull').onclick=()=>sbDo('Mengambil data',async()=>{const rows=await sb('{t}?select=id,data');if(!Array.isArray(rows))throw new Error('Respons tidak valid');if(!confirm('Gabungkan '+rows.length+' proyek dari Supabase? Proyek dengan ID sama akan ditimpa.')){sbMsg('Dibatalkan.');return}const ids=new Set(rows.map(r=>r.id));projects=[...rows.map(r=>r.data),...projects.filter(x=>!ids.has(x.id))];save();render();sbMsg('✓ '+rows.length+' proyek diambil dari Supabase.')});
  $('sbCopy').onclick=async()=>{toast(await copyText($('sbSql').value)?'SQL disalin':'Salin manual dari kotak SQL')};
@@ -446,8 +455,8 @@ create policy "project_hub_anon_all" on public.project_hub
   $('ckBody').innerHTML=Object.entries(gr).map(([g,a])=>`<div class="ck-g"><h4>${esc(g)}</h4>${a.map(([i,tx,d])=>`<label class="ck-row${d?' done':''}"><input type="checkbox" data-ck="${i}"${d?' checked':''}><span>${esc(tx)}</span></label>`).join('')}</div>`).join('')}
  $('ckBody').addEventListener('change',e=>{const i=e.target.dataset.ck;if(i===undefined||!ckP)return;ckP.tasks[+i].done=e.target.checked;const t=ckP.tasks;ckP.progress=Math.round(t.filter(x=>x.done).length/t.length*100);save();renderCk()});
  $('ckClose').onclick=$('ckClose2').onclick=closeCk;$('ckBackdrop').addEventListener('click',e=>{if(e.target===$('ckBackdrop'))closeCk()});
- const REC=[[[0],[1],[0,1,3,4],[0,1]],[[0],[1,5],[0,3,5,6]],[[1],[0,1,2,3,4,5]],[[0,2,3],[0,2,3,5],[0]],[[0],[0],[0,1,2]],[[0,1,2,3,4,5],[0,1,2,3,4]]];
- const STEP_EX=["claymorphism, warna hijau-teal, sidebar di desktop dan bottom navigation di HP","satu pintu, login memakai NIK + password, admin wajib 2FA","anggota hanya melihat data sendiri; bendahara boleh menyetujui pinjaman","dashboard per role, ekspor Excel, mulai dari kerangka semua modul","Node.js + SQLite di server kantor, backup otomatis harian","password di-hash, HTTPS, uji di Android, panduan deploy dari nol"];
+ const REC=[[[0],[1],[0,1,3,4],[0,1]],[[0],[1,5],[0,3,5,6]],[[1],[0,1,2,3,4,5]],[[0,2,3],[0,2,3,5],[0]],[[0,1,2],[0,1],[],[0,2,3]],[[0],[0],[0,1,2]],[[0,1,2,3,4,5],[0,1,2,3,4]]];
+ const STEP_EX=["claymorphism, warna hijau-teal, sidebar di desktop dan bottom navigation di HP","satu pintu, login memakai NIK + password, admin wajib 2FA","anggota hanya melihat data sendiri; bendahara boleh menyetujui pinjaman","dashboard per role, ekspor Excel, mulai dari kerangka semua modul","menu lain yang dibutuhkan, misalnya: Simpanan, Pinjaman, Kas","Node.js + SQLite di server kantor, backup otomatis harian","password di-hash, HTTPS, uji di Android, panduan deploy dari nol"];
  const NOTE_KOP={2:'Role: Admin Sistem, Ketua/Pengurus, Bendahara, Petugas Simpan Pinjam, Kasir Toko, Pengawas (hanya lihat), Anggota.',3:'Modul utama: Keanggotaan, Simpanan (pokok, wajib, sukarela), Pinjaman dan angsuran, Potong gaji, Toko/unit usaha, Akuntansi, SHU dan RAT, Portal anggota, Laporan dan audit, Pengaturan.'};
  function autoFill(i){const st=STEPS[i],d=wzP.plan[st.id]=wzP.plan[st.id]||{c:{},note:''};d.c=d.c||{};REC[i].forEach((r,gi)=>{if(!(d.c[gi]||[]).length)d.c[gi]=[...r]});if(wzP.category==='Koperasi'&&NOTE_KOP[i]&&!d.note)d.note=NOTE_KOP[i]}
  $('wzAuto').onclick=()=>{autoFill(wzI);save();renderWz();toast('Rekomendasi tahap ini diisi. Ubah jika perlu')};
@@ -469,6 +478,11 @@ create policy "project_hub_anon_all" on public.project_hub
   {n:"Dashboard dan navigasi",m:1,o:[["Dashboard per role","Dashboard berbeda untuk tiap role"],["Grafik tren","Grafik tren dan ringkasan"],["Notifikasi dan pengingat","Notifikasi dan pengingat jatuh tempo"],["Pencarian global (Ctrl+K)","Pencarian global dengan pintasan Ctrl+K",1]]},
   {n:"Data dan laporan",m:1,o:[["CRUD + filter + pagination","CRUD lengkap dengan pencarian, filter, dan pagination"],["Impor Excel/CSV","Impor data dari Excel/CSV dengan validasi"],["Ekspor Excel/PDF","Ekspor laporan ke Excel dan PDF"],["Cetak bukti/kartu","Cetak bukti transaksi dan kartu"],["Lampiran file","Lampiran file pada data"],["Riwayat perubahan","Riwayat perubahan per data"]]},
   {n:"Strategi pembangunan",o:[["Kerangka semua modul dulu","Bangun kerangka semua modul sekaligus (menu, routing, halaman CRUD dasar), lalu isi logika per modul"],["Modul inti dulu (MVP)","Mulai dari kerangka dan 2 modul inti, lalu tambah modul lain"],["Satu modul sampai tuntas","Selesaikan satu modul sampai tuntas sebelum modul berikutnya"]]}]},
+ {id:"menu",i:"📋",t:"Menu Aplikasi",q:"Menu apa saja yang dibutuhkan?",groups:[
+  {n:"Dasar (paling sering dipakai)",m:1,o:[["Dashboard", "Menu Dashboard: ringkasan data dan pintasan", 1], ["Profil Anggota", "Menu Profil Anggota: data diri, foto, kontak, dan ubah password", 1], ["Pengaturan", "Menu Pengaturan: identitas aplikasi dan preferensi", 1], ["Bantuan / FAQ", "Menu Bantuan / FAQ: panduan singkat pemakaian"]]},
+  {n:"Pengelolaan",m:1,o:[["Data Anggota", "Menu Data Anggota: tambah, ubah, cari, dan status anggota", 1], ["Pengguna & Hak Akses", "Menu Pengguna & Hak Akses: akun, role, dan izin", 1], ["Data Master", "Menu Data Master: daftar referensi aplikasi"], ["Riwayat Aktivitas", "Menu Riwayat Aktivitas: catatan siapa mengubah apa"]]},
+  {n:"Operasional",m:1,o:[["Transaksi", "Menu Transaksi: pencatatan dan riwayat transaksi"], ["Persetujuan", "Menu Persetujuan: pengajuan, setujui, atau tolak"], ["Jadwal / Agenda", "Menu Jadwal / Agenda: kalender kegiatan"], ["Absensi", "Menu Absensi: catatan kehadiran"], ["Inventaris", "Menu Inventaris: stok dan barang"]]},
+  {n:"Informasi dan data",m:1,o:[["Pengumuman", "Menu Pengumuman: informasi untuk anggota", 1], ["Notifikasi", "Menu Notifikasi: pemberitahuan dan pengingat"], ["Laporan", "Menu Laporan: rekap, filter, dan ekspor", 1], ["Backup & Restore", "Menu Backup & Restore: cadangkan dan pulihkan data"]]}]},
  {id:"tech",i:"⚙️",t:"Teknologi dan Data",q:"Teknologi dan penyimpanan apa yang dipakai?",groups:[
   {n:"Stack",o:[["Node.js + Express + SQLite","Node.js + Express + SQLite (ringan, cocok server kantor)"],["Node.js + PostgreSQL","Node.js + PostgreSQL"],["Laravel + MySQL","PHP Laravel + MySQL"],["Supabase","Supabase (PostgreSQL + Auth)",1],["Next.js + PostgreSQL","Next.js + PostgreSQL",1],["Biar AI yang menyarankan","Usulkan stack terbaik beserta alasan, risiko, dan biaya, lalu minta konfirmasi"]]},
   {n:"Hosting",o:[["Server kantor (LAN)","Dihosting di server kantor, diakses lewat jaringan lokal"],["VPS + domain + HTTPS","VPS dengan domain dan HTTPS"],["Cloud terkelola","Cloud terkelola"]]},
