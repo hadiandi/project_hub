@@ -129,10 +129,33 @@ html[data-palette="corp"]{--pri:linear-gradient(135deg,#4f8cff,#2563eb 55%,#1d4e
 html[data-palette="warm"]{--pri:linear-gradient(135deg,#ffb066,#ff7a3d 55%,#e5533d);--accent:#d9522b}
 html[data-palette="mono"]{--pri:linear-gradient(135deg,#666,#222);--accent:#222}
 html[data-theme="glass"][data-palette]{--accent:#fff}html[data-theme="cyber"][data-palette]{--accent:#00f0ff}html[data-theme="retro"][data-palette]{--accent:#000080}
+.login{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:1.1fr 1fr;background:var(--page);color:var(--ink)}.login.hide{display:none}
+.login-art{background:var(--pri);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative;overflow:hidden}.login-art:before,.login-art:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}.login-art:before{width:320px;height:320px;right:-110px;top:-90px}.login-art:after{width:220px;height:220px;left:-80px;bottom:-70px}
+.login-art>*{position:relative;z-index:1}.login-art h1{margin:0;font-size:34px;letter-spacing:.5px}.login-art p{margin:0;opacity:.9;max-width:340px;line-height:1.6}.login-art ul{margin:6px 0 0;padding-left:18px;line-height:1.9;opacity:.92;font-size:14px}
+.login-form{display:grid;place-items:center;padding:24px}.login-form form{width:min(380px,100%);display:flex;flex-direction:column;gap:14px}.login-form h2{margin:0;font-size:26px}
+.pw{position:relative;display:flex}.pw input{flex:1;padding-right:52px}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:6px 10px;border-radius:10px}
+.lg-msg{min-height:18px;font-size:12.5px;font-weight:600;line-height:1.5}.lg-link{background:none!important;box-shadow:none!important;color:var(--accent)!important;font-size:13px;font-weight:700;padding:6px}
+.lg-rs{display:none}
+@media(max-width:800px){.login{grid-template-columns:1fr;grid-template-rows:auto 1fr}.login-art{padding:22px 24px}.login-art ul,.login-art svg{display:none}.login-art h1{font-size:24px}}
+body[data-role="viewer"] #addBtn,body[data-role="viewer"] [data-edit],body[data-role="viewer"] [data-plan],body[data-role="viewer"] [data-check],body[data-role="viewer"] [data-files],body[data-role="viewer"] #restoreBtn,body[data-role="viewer"] #wzTabs .wz-tab:not(:last-child),body[data-role="viewer"] #wzPrev,body[data-role="viewer"] #wzAutoBar{display:none!important}
+body:not([data-role="superuser"]) .su-only{display:none!important}
 </style>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("projectHubTheme")||"neo";document.documentElement.dataset.palette=localStorage.getItem("projectHubPalette")||"auto"}catch(e){document.documentElement.dataset.theme="neo";document.documentElement.dataset.palette="auto"}</script>
 </head>
 <body>
+<div class="login" id="loginScreen">
+ <div class="login-art"><svg viewBox="0 0 220 160" width="220" aria-hidden="true"><rect x="10" y="20" width="200" height="120" rx="14" fill="rgba(255,255,255,.2)"/><rect x="10" y="20" width="200" height="22" rx="14" fill="rgba(255,255,255,.35)"/><circle cx="26" cy="31" r="4" fill="#fff"/><circle cx="40" cy="31" r="4" fill="#fff"/><rect x="28" y="58" width="70" height="12" rx="6" fill="#fff" opacity=".8"/><rect x="28" y="80" width="120" height="10" rx="5" fill="#fff" opacity=".5"/><rect x="28" y="100" width="90" height="10" rx="5" fill="#fff" opacity=".5"/><circle cx="170" cy="105" r="22" fill="#fff" opacity=".92"/><path d="M160 105l8 8 14-16" stroke="#6258df" stroke-width="5" fill="none" stroke-linecap="round"/></svg><h1>✦ PROJECT HUB</h1><p>Ubah ide menjadi web app yang siap diuji coba, dari perencanaan sampai checklist.</p><ul><li>Perencanaan 6 tahap</li><li>Prompt AI otomatis</li><li>Checklist dan laporan Excel/PDF</li></ul></div>
+ <div class="login-form"><form id="loginForm" autocomplete="off" novalidate>
+  <h2 id="lgTitle">Masuk</h2><p class="section-sub" id="lgSub" style="margin:0">Gunakan NIK/NIP dan password Anda.</p>
+  <div class="field"><label>NIK / NIP</label><input id="lgUser" autocomplete="username" autocapitalize="none"></div>
+  <div class="field" id="lgPassF"><label>Password</label><div class="pw"><input id="lgPass" type="password" autocomplete="current-password"><button type="button" class="secondary" id="lgEye">Lihat</button></div></div>
+  <div class="field lg-rs"><label>Kode reset (dari superuser)</label><input id="lgCode" autocapitalize="characters"></div>
+  <div class="field lg-rs"><label>Password baru (minimal 8 karakter)</label><input id="lgNew" type="password" autocomplete="new-password"></div>
+  <div class="lg-msg" id="lgMsg"></div>
+  <button class="primary" id="lgBtn" type="submit">Masuk</button>
+  <button type="button" class="lg-link" id="lgForgot">Lupa password?</button>
+ </form></div>
+</div>
 <div class="app">
 <aside class="sidebar" id="sidebar">
  <div class="brand"><div class="brand-mark">✦</div><div><strong>PROJECT HUB</strong><small>Workspace pribadi</small></div></div>
@@ -140,6 +163,7 @@ html[data-theme="glass"][data-palette]{--accent:#fff}html[data-theme="cyber"][da
   <button class="active" data-filter="all"><span class="ico">▦</span>Proyek</button>
   <button id="reportBtn"><span class="ico">▤</span>Laporan</button>
   <button id="settingsBtn"><span class="ico">⚙</span>Pengaturan</button>
+  <button id="logoutBtn"><span class="ico">⎋</span>Keluar</button>
  </nav>
  <div class="side-bottom"><div class="side-note"><b>✦ Urutan kerja</b>Proyek Baru → Perencanaan → Prompt AI → Checklist.</div></div>
 </aside>
@@ -193,10 +217,34 @@ html[data-theme="glass"][data-palette]{--accent:#fff}html[data-theme="cyber"][da
  <div class="wz-tabs" id="wzTabs"></div><div class="prompt-tip" id="wzAutoBar" style="margin-bottom:6px"><b>Buntu ide?</b> Klik untuk mengisi rekomendasi. Hanya pilihan yang masih kosong yang diisi, pilihan Anda tidak diubah.<div class="prompt-actions" style="margin-top:8px"><button type="button" class="file-open" id="wzAuto">🎲 Pilihkan otomatis (tahap ini)</button><button type="button" class="file-open" id="wzAutoAll">🎲 Semua tahap</button></div></div><div id="wzBody"></div>
  <div class="prompt-actions"><button class="secondary" id="wzPrev">← Sebelumnya</button><button class="secondary" id="wzCopy">⧉ Salin prompt tahap ini</button><button class="primary" id="wzNext">Berikutnya →</button></div>
 </div></div>
-<div class="modal-backdrop" id="setBackdrop"><div class="modal" style="width:min(580px,100%)">
+<div class="modal-backdrop" id="setBackdrop"><div class="modal" style="width:min(580px,100%);max-height:90vh;overflow:auto">
  <div class="modal-head"><h2>⚙ Pengaturan</h2><button class="close" id="setClose">✕</button></div>
  <div class="wz-g"><b>Gaya visual (tema utama)</b><div class="themes" id="themeGrid"></div></div>
  <div class="wz-g"><b>Palet warna</b><div class="chips" id="palGrid"></div></div>
+ <div class="wz-g"><b>Akun</b><div class="section-sub" id="acInfo" style="margin:0 0 8px"></div><div class="chips"><button type="button" class="chip" id="pwBtn">🔑 Ganti password</button><button type="button" class="chip" id="logoutBtn2">⎋ Keluar</button></div>
+  <div id="pwBox" class="form-grid" style="display:none;margin-top:12px"><div class="field"><label>Password lama</label><input id="pwOld" type="password" autocomplete="current-password"></div><div class="field"><label>Password baru (minimal 8 karakter)</label><input id="pwNew" type="password" autocomplete="new-password"></div><div class="field full"><button type="button" class="primary" id="pwSave">Simpan password</button></div></div></div>
+ <div class="wz-g su-only"><b>Pengguna (hanya superuser)</b>
+  <div class="form-grid"><div class="field"><label>NIK / NIP</label><input id="acNik"></div><div class="field"><label>Nama</label><input id="acName"></div>
+  <div class="field"><label>Role</label><select id="acRole"><option value="admin">Admin/Manajemen</option><option value="viewer">Anggota/Karyawan (hanya lihat)</option><option value="superuser">Superuser</option></select></div><div class="field"><label>Password awal (min. 8 karakter)</label><input id="acPass" type="password" autocomplete="new-password"></div>
+  <div class="field full"><button type="button" class="file-open" id="userAdd">+ Tambah pengguna</button></div></div>
+  <div class="file-list" id="userList"></div><p class="fw-hint" style="font-size:11px;color:var(--muted);line-height:1.6">Lupa password: klik Kode reset pada pengguna, berikan kodenya (berlaku 24 jam), lalu pengguna memakai Lupa password di halaman login.</p></div>
+ <div class="wz-g su-only"><b>Koneksi Supabase (hanya superuser)</b>
+  <div class="form-grid"><div class="field full"><label>Project URL</label><div class="ex">https://abcdefgh.supabase.co</div><input id="sbUrl" autocapitalize="none"></div>
+  <div class="field full"><label>Anon / publishable key</label><div class="ex">sb_publishable_... atau eyJhbGciOi... (bukan secret key)</div><input id="sbKey" type="password" autocomplete="off"></div>
+  <div class="field"><label>Nama tabel</label><input id="sbTable" value="project_hub"></div></div>
+  <div class="chips" style="margin-top:10px"><button type="button" class="chip" id="sbSave">💾 Simpan</button><button type="button" class="chip" id="sbTest">⚡ Uji koneksi</button><button type="button" class="chip" id="sbPush">⇧ Kirim ke Supabase</button><button type="button" class="chip" id="sbPull">⇩ Ambil dari Supabase</button></div>
+  <p class="section-sub" id="sbStatus" style="margin:10px 0 0"></p>
+  <details class="adv"><summary>SQL membuat tabel dan catatan keamanan</summary><p style="font-size:11px;color:var(--muted);line-height:1.6">Jangan pernah memasukkan service_role key. Kebijakan SQL ini membuat siapa pun yang memegang anon key dapat membaca dan menulis tabel, jadi jangan simpan data sensitif sebelum memakai Supabase Auth.</p><textarea class="prompt-output" id="sbSql" readonly style="min-height:210px">-- Jalankan di Supabase: SQL Editor
+create table if not exists public.project_hub (
+  id text primary key,
+  data jsonb not null,
+  updated_at timestamptz default now()
+);
+alter table public.project_hub enable row level security;
+-- PERHATIAN: kebijakan ini mengizinkan siapa pun yang memegang anon key.
+-- Untuk data sensitif, ganti "to anon" dengan "to authenticated" dan pakai Supabase Auth.
+create policy "project_hub_anon_all" on public.project_hub
+  for all to anon using (true) with check (true);</textarea><div style="margin-top:8px"><button type="button" class="file-open" id="sbCopy">⧉ Salin SQL</button></div></details></div>
  <div class="wz-g"><b>Data</b><div class="chips"><button type="button" class="chip" id="backupBtn">⇩ Backup Data</button><button type="button" class="chip" id="restoreBtn">⇧ Restore Data</button></div></div>
 </div></div>
 <div class="modal-backdrop" id="repBackdrop"><div class="modal" style="width:min(520px,100%)">
@@ -298,7 +346,7 @@ html[data-theme="glass"][data-palette]{--accent:#fff}html[data-theme="cyber"][da
  const mark=()=>{const h=document.documentElement;document.querySelectorAll('.theme-card').forEach(b=>b.classList.toggle('on',b.dataset.theme===h.dataset.theme));document.querySelectorAll('[data-pal]').forEach(b=>b.classList.toggle('on',b.dataset.pal===(h.dataset.palette||'auto')))};
  const setTheme=t=>{document.documentElement.dataset.theme=t;store.set('projectHubTheme',t);mark()};
  const setPal=k=>{document.documentElement.dataset.palette=k;store.set('projectHubPalette',k);mark()};
- $('settingsBtn').onclick=()=>{mark();$('setBackdrop').classList.add('show');$('sidebar').classList.remove('open')};
+ $('settingsBtn').onclick=()=>{mark();renderUsers();sbFill();$('setBackdrop').classList.add('show');$('sidebar').classList.remove('open')};
  $('setClose').onclick=()=>$('setBackdrop').classList.remove('show');
  $('setBackdrop').addEventListener('click',e=>{const t=e.target.closest('.theme-card'),q=e.target.closest('[data-pal]');if(t){setTheme(t.dataset.theme);toast('Tema diganti')}if(q){setPal(q.dataset.pal);toast('Palet diganti')}});
  const updRep=()=>{const st=$('repStatus').value;$('repInfo').textContent=projects.filter(x=>!st||x.status===st).length+' proyek akan dimasukkan: Ringkasan, Daftar Proyek, dan Checklist.'};
@@ -323,10 +371,75 @@ html[data-theme="glass"][data-palette]{--accent:#fff}html[data-theme="cyber"][da
   if(window.jspdf?.jsPDF){const d=new jspdf.jsPDF({orientation:'landscape'}),o={styles:{fontSize:8},headStyles:{fillColor:[98,88,223]}};d.setFontSize(16);d.text('Laporan Project Hub',14,16);d.setFontSize(10);d.text(D.sum.slice(0,4).map(r=>r.join(': ')).join('   |   '),14,23);d.autoTable({head:[D.head.slice(0,9)],body:D.rows.map(r=>r.slice(0,9)),startY:28,...o});if(D.tr.length){d.addPage();d.setFontSize(13);d.text('Checklist Proyek',14,16);d.autoTable({head:[D.th],body:D.tr,startY:22,...o})}d.save(repName()+'.pdf')}
   else{const w=window.open('','_blank');if(!w){toast('Pop-up diblokir. Izinkan pop-up lalu coba lagi');return}w.document.write(repHtml(D));w.document.close();w.print()}
   toast('Laporan PDF dibuat')};
+ /* ===== LOGIN, PENGGUNA, SUPABASE ===== */
+ const SEED={nik:'superuser',name:'Super User',role:'superuser',salt:'0b09f078091c2cf1e3a0b2768e648982',hash:'2b16f5f56df7d2d0a5787460a3e84bc4ed74974b860909ccc4873b6a809f7e2f'};
+ const ROLE={superuser:'Superuser',admin:'Admin/Manajemen',viewer:'Anggota/Karyawan (hanya lihat)'};
+ const P64=[];for(let n=2;P64.length<64;n++)if(P64.every(q=>n%q))P64.push(n);
+ const K256=P64.map(q=>Math.cbrt(q)%1*4294967296>>>0),H256=P64.slice(0,8).map(q=>Math.sqrt(q)%1*4294967296>>>0);
+ function sha256(m){const l=m.length,n=(l+9+63>>6<<6),b=new Uint8Array(n);b.set(m);b[l]=128;const dv=new DataView(b.buffer);dv.setUint32(n-4,l*8>>>0);dv.setUint32(n-8,Math.floor(l/536870912));
+  const h=H256.slice(),w=new Uint32Array(64),R=(x,k)=>x>>>k|x<<32-k;
+  for(let o=0;o<n;o+=64){for(let i=0;i<16;i++)w[i]=dv.getUint32(o+i*4);
+   for(let i=16;i<64;i++){const x=w[i-15],y=w[i-2];w[i]=w[i-16]+(R(x,7)^R(x,18)^x>>>3)+w[i-7]+(R(y,17)^R(y,19)^y>>>10)}
+   let a=h[0],B=h[1],c=h[2],d=h[3],e=h[4],f=h[5],g=h[6],H=h[7];
+   for(let i=0;i<64;i++){const t1=H+(R(e,6)^R(e,11)^R(e,25))+(e&f^~e&g)+K256[i]+w[i]|0,t2=(R(a,2)^R(a,13)^R(a,22))+(a&B^a&c^B&c)|0;H=g;g=f;f=e;e=d+t1|0;d=c;c=B;B=a;a=t1+t2|0}
+   h[0]=h[0]+a|0;h[1]=h[1]+B|0;h[2]=h[2]+c|0;h[3]=h[3]+d|0;h[4]=h[4]+e|0;h[5]=h[5]+f|0;h[6]=h[6]+g|0;h[7]=h[7]+H|0}
+  const out=new Uint8Array(32),ov=new DataView(out.buffer);h.forEach((x,i)=>ov.setUint32(i*4,x>>>0));return out}
+ const enc=t=>new TextEncoder().encode(t),hex=u=>[...u].map(x=>x.toString(16).padStart(2,'0')).join('');
+ const rnd=n=>{const a=new Uint8Array(n);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else a.forEach((_,i)=>a[i]=Math.random()*256);return hex(a)};
+ function kdf(pw,salt){const sb=enc(salt);let h=sha256(enc(salt+pw));for(let i=0;i<10000;i++){const x=new Uint8Array(h.length+sb.length);x.set(h);x.set(sb,h.length);h=sha256(x)}return hex(h)}
+ const getUsers=()=>{let a=[];try{a=JSON.parse(store.get('projectHubUsers')||'[]')}catch(e){}if(!Array.isArray(a))a=[];if(!a.some(u=>u.nik===SEED.nik))a.unshift({...SEED});return a};
+ const putUsers=a=>store.set('projectHubUsers',JSON.stringify(a));
+ const AK='projectHubAuth',getA=()=>{try{return JSON.parse(store.get(AK)||'{}')}catch(e){return{}}};
+ const lockLeft=k=>{const a=getA()[k];return a&&a.until>Date.now()?Math.ceil((a.until-Date.now())/1000):0};
+ function fail(k){const A=getA(),a=A[k]||{n:0};a.n++;let locked=false;if(a.n>=5){a.until=Date.now()+3e5;a.n=0;locked=true}A[k]=a;store.set(AK,JSON.stringify(A));return{n:a.n,locked}}
+ function clearFail(k){const A=getA();delete A[k];store.set(AK,JSON.stringify(A))}
+ let lgMode='login',cur=null;
+ const lgMsg=(t,bad)=>{const m=$('lgMsg');m.textContent=t||'';m.style.color=bad?'#d64550':'var(--accent)'};
+ function lgSet(m){lgMode=m;const r=m==='reset';$('lgTitle').textContent=r?'Reset Password':'Masuk';$('lgSub').textContent=r?'Masukkan NIK/NIP, kode reset dari superuser, dan password baru.':'Gunakan NIK/NIP dan password Anda.';document.querySelectorAll('.lg-rs').forEach(x=>x.style.display=r?'flex':'none');$('lgPassF').style.display=r?'none':'flex';$('lgBtn').textContent=r?'Reset Password':'Masuk';$('lgForgot').textContent=r?'← Kembali ke login':'Lupa password?';lgMsg('')}
+ $('lgForgot').onclick=()=>lgSet(lgMode==='reset'?'login':'reset');
+ $('lgEye').onclick=()=>{const i=$('lgPass');i.type=i.type==='password'?'text':'password';$('lgEye').textContent=i.type==='password'?'Lihat':'Sembunyi'};
+ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const nik=$('lgUser').value.trim().toLowerCase();if(!nik){lgMsg('Isi NIK/NIP terlebih dahulu',1);return}
+  const left=lockLeft(nik);if(left){lgMsg('Akun terkunci sementara. Coba lagi dalam '+Math.ceil(left/60)+' menit.',1);return}
+  const U=getUsers(),u=U.find(x=>x.nik.toLowerCase()===nik),bad=()=>{const a=fail(nik);lgMsg(a.locked?'Terlalu banyak percobaan gagal. Akun dikunci 5 menit.':'NIK/NIP, password, atau kode salah. Sisa percobaan: '+(5-a.n),1)};
+  $('lgBtn').disabled=true;await new Promise(r=>setTimeout(r,20));
+  try{
+   if(lgMode==='reset'){const code=$('lgCode').value.trim().toUpperCase(),np=$('lgNew').value;if(np.length<8){lgMsg('Password baru minimal 8 karakter',1);return}
+    if(!u||!u.rc||u.rc.exp<Date.now()||u.rc.code!==code){bad();return}
+    u.salt=rnd(16);u.hash=kdf(np,u.salt);delete u.rc;putUsers(U);clearFail(nik);lgSet('login');$('lgCode').value=$('lgNew').value='';lgMsg('Password berhasil direset. Silakan masuk.');return}
+   if(!$('lgPass').value){lgMsg('Isi password',1);return}
+   if(!u||kdf($('lgPass').value,u.salt)!==u.hash){bad();return}
+   clearFail(nik);store.set('projectHubSession',JSON.stringify({nik:u.nik,exp:Date.now()+288e5}));enter(u)
+  }finally{$('lgBtn').disabled=false}});
+ function enter(u,silent){cur=u;document.body.dataset.role=u.role;$('loginScreen').classList.add('hide');$('lgPass').value='';lgMsg('');$('acInfo').textContent=u.name+' ('+u.nik+') · '+ROLE[u.role];if(!silent)toast('Selamat datang, '+u.name);render()}
+ function logout(){store.set('projectHubSession','');cur=null;document.body.dataset.role='';['modalBackdrop','ckBackdrop','wzBackdrop','setBackdrop','repBackdrop','filesBackdrop'].forEach(i=>{const x=$(i);if(x)x.classList.remove('show')});$('loginScreen').classList.remove('hide');$('lgUser').value='';lgSet('login')}
+ $('logoutBtn').onclick=$('logoutBtn2').onclick=logout;
+ $('pwBtn').onclick=()=>{const b=$('pwBox');b.style.display=b.style.display==='none'?'grid':'none'};
+ $('pwSave').onclick=()=>{if(!cur)return;const U=getUsers(),u=U.find(x=>x.nik===cur.nik),o=$('pwOld').value,n=$('pwNew').value;if(!u||kdf(o,u.salt)!==u.hash){toast('Password lama salah');return}if(n.length<8){toast('Password baru minimal 8 karakter');return}u.salt=rnd(16);u.hash=kdf(n,u.salt);putUsers(U);$('pwOld').value=$('pwNew').value='';$('pwBox').style.display='none';toast('Password diganti')};
+ function renderUsers(){$('userList').innerHTML=getUsers().map(u=>`<div class="file-item"><div class="file-info"><b>${esc(u.name)}</b><small>${esc(u.nik)} · ${ROLE[u.role]||u.role}${u.rc&&u.rc.exp>Date.now()?' · kode reset: '+esc(u.rc.code):''}</small></div><div class="file-actions"><button type="button" data-rc="${esc(u.nik)}">Kode reset</button>${u.nik===SEED.nik||(cur&&u.nik===cur.nik)?'':`<button type="button" data-du="${esc(u.nik)}">Hapus</button>`}</div></div>`).join('')}
+ $('userAdd').onclick=()=>{const nik=$('acNik').value.trim(),name=$('acName').value.trim(),pw=$('acPass').value,U=getUsers();if(!nik||!name){toast('Isi NIK/NIP dan nama');return}if(U.some(x=>x.nik.toLowerCase()===nik.toLowerCase())){toast('NIK/NIP sudah terdaftar');return}if(pw.length<8){toast('Password minimal 8 karakter');return}const salt=rnd(16);U.push({nik,name,role:$('acRole').value,salt,hash:kdf(pw,salt)});putUsers(U);['acNik','acName','acPass'].forEach(i=>$(i).value='');renderUsers();toast('Pengguna ditambahkan')};
+ $('userList').addEventListener('click',e=>{const U=getUsers(),rc=e.target.closest('[data-rc]'),du=e.target.closest('[data-du]');
+  if(rc){const u=U.find(x=>x.nik===rc.dataset.rc);if(!u)return;const al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=new Uint8Array(8);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(r);else r.forEach((_,i)=>r[i]=Math.random()*256);u.rc={code:[...r].map(x=>al[x%32]).join(''),exp:Date.now()+864e5};putUsers(U);renderUsers();toast('Kode reset dibuat, berlaku 24 jam')}
+  if(du){if(!confirm('Hapus pengguna '+du.dataset.du+'?'))return;putUsers(U.filter(x=>x.nik!==du.dataset.du));renderUsers()}});
+ const SBK='projectHubSb',SB_DEF={url:'https://jzkewmpnyioeabzavyzz.supabase.co',key:'sb_publishable_atHVYY4XgkjcjxbIE3A30Q_GE61CA02',table:'project_hub'},sbCfg=()=>{try{return{...SB_DEF,...JSON.parse(store.get(SBK)||'{}')}}catch(e){return{...SB_DEF}}};
+ const sbMsg=(t,bad)=>{$('sbStatus').textContent=t;$('sbStatus').style.color=bad?'#d64550':'var(--accent)'};
+ const sbFill=()=>{const c=sbCfg();$('sbUrl').value=c.url||'';$('sbKey').value=c.key||'';$('sbTable').value=c.table||'project_hub'};
+ function sbRead(){const url=$('sbUrl').value.trim().replace(/\/+$/,''),key=$('sbKey').value.trim(),table=$('sbTable').value.trim()||'project_hub';
+  if(!/^https:\/\/\S+$/.test(url))throw new Error('Project URL harus diawali https://');if(!key)throw new Error('Anon key belum diisi');
+  let role='';try{role=JSON.parse(atob(key.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role}catch(e){}
+  if(role==='service_role'||/^sb_secret_/.test(key))throw new Error('Itu kunci rahasia (service_role/secret). Jangan dipakai di sini. Gunakan anon atau publishable key.');
+  if(!/^\w+$/.test(table))throw new Error('Nama tabel hanya huruf, angka, dan underscore');return{url,key,table}}
+ async function sb(path,opt={}){const c=sbRead(),r=await fetch(c.url+'/rest/v1/'+path.replace('{t}',c.table),{...opt,headers:{apikey:c.key,...(c.key.startsWith('sb_')?{}:{Authorization:'Bearer '+c.key}),'Content-Type':'application/json',...(opt.headers||{})}});if(!r.ok){const t=await r.text();throw new Error('HTTP '+r.status+(r.status===404?' (tabel belum dibuat, jalankan SQL di bawah)':'')+' '+t.slice(0,100))}return r.status===204?null:r.json().catch(()=>null)}
+ const sbDo=async(label,fn)=>{try{sbMsg(label+'...');await fn()}catch(e){sbMsg(/Failed to fetch|NetworkError/.test(e.message)?'Gagal terhubung. Periksa URL dan koneksi internet.':e.message,1)}};
+ $('sbSave').onclick=()=>{try{store.set(SBK,JSON.stringify(sbRead()));sbMsg('Pengaturan Supabase disimpan di perangkat ini.')}catch(e){sbMsg(e.message,1)}};
+ $('sbTest').onclick=()=>sbDo('Menguji koneksi',async()=>{await sb('{t}?select=id&limit=1');sbMsg('✓ Terhubung ke Supabase dan tabel ditemukan.')});
+ $('sbPush').onclick=()=>sbDo('Mengirim data',async()=>{const now=new Date().toISOString();await sb('{t}?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(projects.map(x=>({id:x.id,data:x,updated_at:now})))});sbMsg('✓ '+projects.length+' proyek dikirim ke Supabase.')});
+ $('sbPull').onclick=()=>sbDo('Mengambil data',async()=>{const rows=await sb('{t}?select=id,data');if(!Array.isArray(rows))throw new Error('Respons tidak valid');if(!confirm('Gabungkan '+rows.length+' proyek dari Supabase? Proyek dengan ID sama akan ditimpa.')){sbMsg('Dibatalkan.');return}const ids=new Set(rows.map(r=>r.id));projects=[...rows.map(r=>r.data),...projects.filter(x=>!ids.has(x.id))];save();render();sbMsg('✓ '+rows.length+' proyek diambil dari Supabase.')});
+ $('sbCopy').onclick=async()=>{toast(await copyText($('sbSql').value)?'SQL disalin':'Salin manual dari kotak SQL')};
+ try{const S=JSON.parse(store.get('projectHubSession')||'null');if(S&&S.exp>Date.now()){const u=getUsers().find(x=>x.nik===S.nik);if(u)enter(u,true)}}catch(e){}
  $('ideaBtn').onclick=()=>{const c=$('pCategory').value,[n,d,t]=IDEAS[c]||IDEAS.Lainnya;let k=0;if(!$('pName').value.trim()){$('pName').value=n;k++}if(!$('pDesc').value.trim()){$('pDesc').value=d;k++}if(!$('pTools').value.trim()){$('pTools').value=t;k++}toast(k?'Ide kategori '+c+' diisi. Ubah sesuai kebutuhan':'Kolom sudah terisi. Kosongkan dulu untuk mendapat ide')};
  $('taskStd').onclick=()=>{if($('pTasks').value.trim()&&!confirm('Ganti daftar pekerjaan dengan 14 langkah standar?'))return;$('pTasks').value=STD.join('\n');toast('14 langkah standar dimasukkan')};
  let ckP=null;
- function openCk(id){ckP=projects.find(x=>x.id===id);if(!ckP)return;$('ckTitle').textContent='Checklist: '+ckP.name;$('ckBackdrop').classList.add('show');renderCk()}
+ function openCk(id){if(document.body.dataset.role==='viewer')return;ckP=projects.find(x=>x.id===id);if(!ckP)return;$('ckTitle').textContent='Checklist: '+ckP.name;$('ckBackdrop').classList.add('show');renderCk()}
  function closeCk(){$('ckBackdrop').classList.remove('show');ckP=null;render()}
  function renderCk(){const t=ckP.tasks||[],dn=t.filter(x=>x.done).length,pc=t.length?Math.round(dn/t.length*100):0;$('ckBar').style.width=pc+'%';$('ckSub').textContent=t.length?dn+' dari '+t.length+' tugas selesai ('+pc+'%)':'Belum ada tugas. Buka Edit Proyek lalu klik Isi 14 langkah standar.';
   const gr={};t.forEach((x,i)=>{const m=x.text.match(/^\[(.+?)\]\s*(.*)$/),g=m?m[1]:'Tugas';(gr[g]=gr[g]||[]).push([i,m?m[2]:x.text,x.done])});
@@ -369,7 +482,7 @@ html[data-theme="glass"][data-palette]{--accent:#fff}html[data-theme="cyber"][da
  function stepPrompt(p,i){const st=STEPS[i],d=stepData(p,st.id),L=[];st.groups.forEach((g,gi)=>{const sel=(d.c?.[gi]||[]).map(j=>g.o[j]);if(sel.length)L.push(g.n+":\n"+sel.map(o=>"- "+o[1]).join("\n"))});if(d.note)L.push("Catatan tambahan pemilik: "+d.note);return "TAHAP "+(i+1)+" - "+st.t+"\n"+(L.length?L.join("\n"):"Belum dipilih; usulkan 2-3 opsi terbaik beserta alasannya, lalu minta konfirmasi.")}
  function planBlock(p){return "1B. PERENCANAAN BERTAHAP (KEPUTUSAN PEMILIK PROYEK)\n"+(p.category==="Koperasi"?"Acuan produk: aplikasi koperasi karyawan seperti Kopkarin. Gunakan sebagai pola modul dan alur kerja, bukan untuk menyalin tampilan, kode, atau merek.\n":"")+"Keputusan berikut mengikat. Jika ada tahap yang belum dipilih, usulkan opsi dan minta konfirmasi sebelum membangun.\n\n"+STEPS.map((_,i)=>stepPrompt(p,i)).join("\n\n")}
  let wzP=null,wzI=0;
- function openWz(id,i=0){wzP=projects.find(x=>x.id===id);if(!wzP)return;wzP.plan=wzP.plan||{};wzI=i;$('wzTitle').textContent='Perencanaan: '+wzP.name;$('wzBackdrop').classList.add('show');renderWz()}
+ function openWz(id,i=0){if(document.body.dataset.role==='viewer'&&i<STEPS.length)return;wzP=projects.find(x=>x.id===id);if(!wzP)return;wzP.plan=wzP.plan||{};wzI=i;$('wzTitle').textContent='Perencanaan: '+wzP.name;$('wzBackdrop').classList.add('show');renderWz()}
  function closeWz(){$('wzBackdrop').classList.remove('show');wzP=null;render()}
  function renderWz(){const isP=wzI>=STEPS.length,st=STEPS[isP?0:wzI],d=stepData(wzP,st.id);
   $('wzTabs').innerHTML=STEPS.map((x,i)=>`<button type="button" class="wz-tab${i===wzI?' active':''}${stepDone(wzP,x.id)?' done':''}" data-i="${i}">${x.i} Tahap ${i+1}</button>`).join('')+`<button type="button" class="wz-tab${isP?' active':''}" data-i="${STEPS.length}">✦ Prompt</button>`;
@@ -385,7 +498,7 @@ html[data-theme="glass"][data-palette]{--accent:#fff}html[data-theme="cyber"][da
  $('wzClose').onclick=closeWz;$('wzBackdrop').addEventListener('click',e=>{if(e.target===$('wzBackdrop'))closeWz()});
  async function copyText(v){try{await navigator.clipboard.writeText(v);return true}catch(e){}try{const t=document.createElement('textarea');t.value=v;t.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(t);t.focus();t.select();const ok=document.execCommand('copy');t.remove();return ok}catch(e){return false}}
  $('wzCopy').onclick=async()=>{const el=$('wzStepPrompt');if(await copyText(stepPrompt(wzP,wzI))){toast('Prompt tahap '+(wzI+1)+' disalin');return}if(el){el.open=true;el.querySelector('textarea').select()}toast('Browser menolak menyalin. Teks sudah dipilih, tekan tahan lalu pilih Salin')};
- function openModal(p=null){
+ function openModal(p=null){if(document.body.dataset.role==='viewer'){toast('Akun Anda hanya dapat melihat');return}
   editingId=p?.id||null;$('modalTitle').textContent=p?'Edit Proyek':'Tambah Proyek';$('deleteBtn').style.display=p?'inline-block':'none';
   $('pName').value=p?.name||'';$('pCategory').value=p?.category||'HRIS';$('pStatus').value=p?.status||'Ide';$('pPriority').value=p?.priority||'Normal';$('pDue').value=p?.due||'';$('pProgress').value=p?.progress??0;$('pTools').value=p?.tools||'';$('pDesc').value=p?.desc||'';$('pNotes').value=p?.notes||'';$('pTasks').value=(p?(p.tasks||[]).map(t=>t.text):STD).join('\n');$('advBox').style.display=p?'block':'none';$('advBox').open=false;$('saveBtn').textContent=p?'Simpan Perubahan':'Buat dan Mulai Perencanaan';
   $('modalBackdrop').classList.add('show');setTimeout(()=>$('pName').focus(),100);
