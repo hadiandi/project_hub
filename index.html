@@ -124,10 +124,35 @@ html[data-palette="corp"]{--pri:linear-gradient(135deg,#4f8cff,#2563eb 55%,#1d4e
 html[data-palette="warm"]{--pri:linear-gradient(135deg,#ffb066,#ff7a3d 55%,#e5533d);--accent:#d9522b}
 html[data-palette="mono"]{--pri:linear-gradient(135deg,#666,#222);--accent:#222}
 html[data-theme="glass"][data-palette]{--accent:#fff}html[data-theme="cyber"][data-palette]{--accent:#00f0ff}html[data-theme="retro"][data-palette]{--accent:#000080}
-.login{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:1.15fr 1fr;background:radial-gradient(circle at 12% 18%,#ff7eb3 0,transparent 42%),radial-gradient(circle at 88% 12%,#5b8cff 0,transparent 40%),radial-gradient(circle at 70% 88%,#ffb347 0,transparent 38%),radial-gradient(circle at 20% 80%,#7dffb3 0,transparent 36%),#ff5e9a;color:#3b1f36}.login.hide{display:none}
-.login-art{background:linear-gradient(145deg,#ff4d9a 0%,#ff6b4a 45%,#ff9f1a 100%);color:#fff;padding:52px 44px;display:flex;flex-direction:column;justify-content:center;gap:16px;position:relative;overflow:hidden;box-shadow:18px 0 40px rgba(120,20,70,.35),inset 8px 8px 20px rgba(255,255,255,.28),inset -10px -12px 24px rgba(160,20,80,.35)}.login-art:before,.login-art:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.18);box-shadow:inset 6px 6px 14px rgba(255,255,255,.35),inset -8px -8px 18px rgba(0,0,0,.12)}.login-art:before{width:340px;height:340px;right:-120px;top:-100px}.login-art:after{width:240px;height:240px;left:-90px;bottom:-80px}
-.login-art>*{position:relative;z-index:1}.login-logo-wrap{display:flex;align-items:center;gap:16px;margin-bottom:6px}.login-logo{width:72px;height:72px;border-radius:22px;background:linear-gradient(145deg,#fff,#ffe0ef);display:grid;place-items:center;font-size:34px;box-shadow:10px 12px 22px rgba(120,20,60,.4),inset -5px -6px 12px rgba(180,40,90,.25),inset 5px 5px 12px #fff;overflow:hidden;flex-shrink:0}.login-logo img{width:100%;height:100%;object-fit:cover}.login-art h1{margin:0;font-size:36px;letter-spacing:-.5px;text-shadow:0 3px 0 rgba(120,20,60,.25)}.login-art .login-author{font-size:13px;font-weight:700;opacity:.92;margin-top:2px}.login-art .login-author:empty{display:none}.login-art p{margin:0;opacity:.95;max-width:360px;line-height:1.65;font-size:14px}.login-art ul{margin:8px 0 0;padding-left:18px;line-height:1.95;opacity:.95;font-size:14px;font-weight:600}
-.login-form{display:grid;place-items:center;padding:28px;background:linear-gradient(160deg,#fff5fa 0%,#ffe8f2 55%,#fff0e6 100%)}.login-form form{width:min(400px,100%);display:flex;flex-direction:column;gap:15px;padding:28px 26px;border-radius:28px;background:linear-gradient(145deg,#fff,#ffe9f2);box-shadow:14px 16px 32px rgba(180,60,110,.28),-8px -8px 20px rgba(255,255,255,.9),inset 4px 4px 10px rgba(255,255,255,.95),inset -5px -6px 12px rgba(220,120,160,.18)}.login-form h2{margin:0;font-size:28px;color:#4a2040;letter-spacing:-.4px}.login-form .section-sub{color:#9a6a82}.login-form .field label{color:#7a4a62}.login-form .field input{background:linear-gradient(145deg,#fff,#ffeef5)!important;box-shadow:inset 5px 6px 12px rgba(200,100,140,.22),inset -4px -4px 10px #fff!important;border-radius:16px!important}.login-form .primary{background:linear-gradient(145deg,#ff6bb5,#ff3d8a 50%,#ff7a45)!important;box-shadow:8px 10px 20px rgba(255,80,140,.45),inset -4px -4px 10px rgba(180,20,70,.3),inset 4px 4px 10px rgba(255,255,255,.4)!important;border-radius:16px!important;font-size:15px;padding:14px 18px}.login-form .primary:hover{filter:brightness(1.06);transform:translateY(-2px)}.login-form .secondary,.login-form .pw button{background:linear-gradient(145deg,#fff,#ffe3ee)!important;box-shadow:5px 6px 12px rgba(200,100,140,.25),inset -3px -3px 8px rgba(220,120,160,.2),inset 3px 3px 8px #fff!important;border-radius:12px!important;color:#8a4a6a}
+.login{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:1.15fr 1fr;background:var(--bg);color:var(--ink)}
+.login.hide{display:none}
+.login-art{background:var(--pri);color:#fff;padding:52px 44px;display:flex;flex-direction:column;justify-content:center;gap:16px;position:relative;overflow:hidden;box-shadow:18px 0 40px rgba(0,0,0,.18),inset 8px 8px 20px rgba(255,255,255,.18),inset -10px -12px 24px rgba(0,0,0,.18);background-size:cover;background-position:center}
+.login-art.has-anime{justify-content:flex-end;padding-bottom:44px}
+.login-art.has-anime .login-art-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.18) 0%,rgba(15,23,42,.45) 55%,rgba(15,23,42,.82) 100%);z-index:1;pointer-events:none}
+.login-art.has-anime:before,.login-art.has-anime:after{display:none}
+.login-art-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;display:none}
+.login-art.has-anime .login-art-bg{display:block}
+.login-art:before,.login-art:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14);box-shadow:inset 6px 6px 14px rgba(255,255,255,.28),inset -8px -8px 18px rgba(0,0,0,.12)}
+.login-art:before{width:340px;height:340px;right:-120px;top:-100px}
+.login-art:after{width:240px;height:240px;left:-90px;bottom:-80px}
+.login-art>*:not(.login-art-bg):not(.login-art-overlay){position:relative;z-index:2}
+.login-logo-wrap{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.login-logo{width:72px;height:72px;border-radius:22px;background:var(--card-bg,linear-gradient(145deg,#fff,#eef2f6));color:var(--accent);display:grid;place-items:center;font-size:34px;box-shadow:0 12px 24px rgba(0,0,0,.22),inset 2px 2px 6px rgba(255,255,255,.55);overflow:hidden;flex-shrink:0}
+.login-logo img{width:100%;height:100%;object-fit:cover}
+.login-art h1{margin:0;font-size:36px;letter-spacing:-.5px;text-shadow:0 3px 12px rgba(0,0,0,.28)}
+.login-art .login-author{font-size:13px;font-weight:700;opacity:.92;margin-top:2px;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+.login-art .login-author:empty{display:none}
+.login-art p{margin:0;opacity:.95;max-width:380px;line-height:1.65;font-size:14px;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+.login-art ul{margin:8px 0 0;padding-left:18px;line-height:1.95;opacity:.95;font-size:14px;font-weight:600;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+.login-form{display:grid;place-items:center;padding:28px;background:var(--bg);color:var(--ink)}
+.login-form form{width:min(400px,100%);display:flex;flex-direction:column;gap:15px;padding:28px 26px;border-radius:28px;background:var(--card-bg);box-shadow:var(--card-sh);color:var(--ink)}
+.login-form h2{margin:0;font-size:28px;color:var(--ink);letter-spacing:-.4px}
+.login-form .section-sub{color:var(--muted)}
+.login-form .field label{color:var(--muted)}
+.login-form .field input{background:var(--in-bg)!important;box-shadow:var(--in-sh)!important;color:var(--ink)!important;border-radius:16px!important}
+.login-form .primary{background:var(--pri)!important;color:#fff!important;box-shadow:var(--btn-sh)!important;border-radius:16px!important;font-size:15px;padding:14px 18px}
+.login-form .primary:hover{filter:brightness(1.06);transform:translateY(-2px)}
+.login-form .secondary,.login-form .pw button{background:var(--btn-bg)!important;box-shadow:var(--btn-sh)!important;border-radius:12px!important;color:var(--ink)}
 .pw{position:relative;display:flex}.pw input{flex:1;padding-right:52px}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:6px 10px;border-radius:10px}
 .lg-msg{min-height:18px;font-size:12.5px;font-weight:600;line-height:1.5}.lg-link{background:none!important;box-shadow:none!important;color:#d6457a!important;font-size:13px;font-weight:700;padding:6px}
 .lg-rs{display:none}
@@ -210,7 +235,7 @@ html[data-palette="aurora"]{--pri:linear-gradient(135deg,#b59cff,#f58fd8 55%,#7f
 </head>
 <body>
 <div class="login" id="loginScreen">
- <div class="login-art">
+ <div class="login-art" id="loginArt"><img id="loginAnimeBg" class="login-art-bg" alt="Anime background"><div class="login-art-overlay"></div>
   <div class="login-logo-wrap">
    <div class="login-logo" id="loginLogo">✦</div>
    <div>
@@ -291,6 +316,25 @@ html[data-palette="aurora"]{--pri:linear-gradient(135deg,#b59cff,#f58fd8 55%,#7f
    <div class="field full"><label>Tagline (teks di login)</label><input id="brTagline" placeholder="Ubah ide menjadi web app..."></div>
    <div class="field full"><label>Logo (emoji atau teks singkat)</label><input id="brLogoText" placeholder="✦" maxlength="4"></div>
    <div class="field full"><label>Atau unggah gambar logo</label><input type="file" id="brLogoFile" accept="image/*" style="font-size:12px"><div class="ex">PNG/JPG, disarankan kotak. Max ~800KB.</div></div>
+   <div class="field full" style="margin-top:8px;padding-top:12px;border-top:1px dashed rgba(128,128,128,.28)">
+    <label>Gambar Anime di Menu Login (URL / Preset / Unggah)</label>
+    <input id="brAnimeUrl" placeholder="Tempel URL gambar anime (https://...) atau pilih file di bawah">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center">
+     <input type="file" id="brAnimeFile" accept="image/*" style="font-size:12px;flex:1;min-width:180px">
+     <select id="brAnimePos" style="width:auto;min-width:140px;font-size:12px">
+      <option value="center">Posisi: Tengah</option>
+      <option value="top">Posisi: Atas</option>
+      <option value="bottom">Posisi: Bawah</option>
+     </select>
+     <button type="button" class="secondary" id="brAnimeClear" style="font-size:12px">Hapus Gambar</button>
+    </div>
+    <div class="ex" style="margin-top:6px">Gambar akan tampil di panel kiri halaman login dengan overlay gelap agar teks tetap terbaca. Disarankan gambar vertikal/kotak (max ~1.2MB jika unggah file).</div>
+    <div id="brAnimePreviewWrap" style="margin-top:10px;display:none">
+     <div style="position:relative;width:100%;max-width:260px;height:130px;border-radius:14px;overflow:hidden;border:1px solid rgba(128,128,128,.25)">
+      <img id="brAnimePreview" alt="Preview Anime" style="width:100%;height:100%;object-fit:cover;display:block">
+     </div>
+    </div>
+   </div>
    <div class="field full" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div class="login-logo" id="brLogoPreview" style="width:48px;height:48px;font-size:22px;border-radius:14px">✦</div><button type="button" class="file-open" id="brSave">💾 Simpan identitas</button><button type="button" class="secondary" id="brReset">Reset bawaan</button></div>
   </div>
  </div>
@@ -473,7 +517,7 @@ create policy "project_hub_anon_all" on public.project_hub
 
  /* ===== BRANDING (Logo, Nama, Author) ===== */
  const BR_KEY='projectHubBrand';
- const BR_DEF={name:'PROJECT HUB',author:'',tagline:'Ubah ide menjadi web app yang siap diuji coba, dari perencanaan sampai checklist.',logoText:'✦',logoData:''};
+ const BR_DEF={name:'PROJECT HUB',author:'',tagline:'Ubah ide menjadi web app yang siap diuji coba, dari perencanaan sampai checklist.',logoText:'✦',logoData:'',loginAnimeUrl:'',loginAnimeData:'',loginAnimePos:'center'};
  const getBrand=()=>{try{return{...BR_DEF,...JSON.parse(store.get(BR_KEY)||'{}')}}catch(e){return{...BR_DEF}}};
  function applyBrand(){
   const b=getBrand();
@@ -488,7 +532,18 @@ create policy "project_hub_anon_all" on public.project_hub
   const bsm=document.querySelector('.brand small');if(bsm)bsm.textContent=b.author?('by '+b.author):'Workspace pribadi';
   const ft=document.querySelector('.footer');if(ft)ft.textContent=(b.name||'PROJECT HUB')+' • Data proyek dan file dikelola melalui server kantor';
   document.title=(b.name||'PROJECT HUB')+' — Ide & Proyek';
-  if($('brName')){$('brName').value=b.name||'';$('brAuthor').value=b.author||'';$('brTagline').value=b.tagline||'';$('brLogoText').value=b.logoText||'✦'}
+  const animeSrc=b.loginAnimeData||b.loginAnimeUrl||'';
+  const lArt=$('loginArt'),lBg=$('loginAnimeBg'),ap=$('brAnimePreview'),apw=$('brAnimePreviewWrap');
+  const aPos=b.loginAnimePos||'center';
+  if(lArt&&lBg){
+   if(animeSrc){lBg.src=animeSrc;lBg.style.objectPosition=aPos;lArt.classList.add('has-anime')}
+   else{lBg.removeAttribute('src');lArt.classList.remove('has-anime')}
+  }
+  if(ap&&apw){
+   if(animeSrc){ap.src=animeSrc;ap.style.objectPosition=aPos;apw.style.display='block'}
+   else{ap.removeAttribute('src');apw.style.display='none'}
+  }
+  if($('brName')){$('brName').value=b.name||'';$('brAuthor').value=b.author||'';$('brTagline').value=b.tagline||'';$('brLogoText').value=b.logoText||'✦';if($('brAnimeUrl'))$('brAnimeUrl').value=b.loginAnimeUrl||'';if($('brAnimePos'))$('brAnimePos').value=aPos}
  }
  function saveBrand(partial){const next={...getBrand(),...partial};store.set(BR_KEY,JSON.stringify(next));applyBrand();toast('Identitas aplikasi disimpan')}
  let sbReady=false,sbSaveTimer=null;
@@ -586,10 +641,13 @@ create policy "project_hub_anon_all" on public.project_hub
  const setPal=k=>{document.documentElement.dataset.palette=k;store.set('projectHubPalette',k);mark()};
  $('settingsBtn').onclick=()=>{mark();renderUsers();sbFill();applyBrand();applyIcons();applyFont();$('setBackdrop').classList.add('show');$('sidebar').classList.remove('open')};
  $('setClose').onclick=()=>$('setBackdrop').classList.remove('show');
- $('brSave').onclick=()=>{const logoText=($('brLogoText').value||'✦').trim().slice(0,4);saveBrand({name:($('brName').value||'PROJECT HUB').trim(),author:($('brAuthor').value||'').trim(),tagline:($('brTagline').value||BR_DEF.tagline).trim(),logoText})};
+ $('brSave').onclick=()=>{const logoText=($('brLogoText').value||'✦').trim().slice(0,4);const curB=getBrand();const newUrl=$('brAnimeUrl')?$('brAnimeUrl').value.trim():curB.loginAnimeUrl;const newPos=$('brAnimePos')?$('brAnimePos').value:(curB.loginAnimePos||'center');const next={name:($('brName').value||'PROJECT HUB').trim(),author:($('brAuthor').value||'').trim(),tagline:($('brTagline').value||BR_DEF.tagline).trim(),logoText,loginAnimeUrl:newUrl,loginAnimePos:newPos};if(newUrl&&newUrl!==curB.loginAnimeUrl)next.loginAnimeData='';saveBrand(next)};
  $('brReset').onclick=()=>{if(confirm('Kembalikan nama, author, logo ke bawaan?')){store.set(BR_KEY,JSON.stringify(BR_DEF));applyBrand();toast('Identitas direset')}};
  $('brLogoFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>800*1024){toast('Logo terlalu besar (max ~800KB)');e.target.value='';return}const r=new FileReader();r.onload=()=>{saveBrand({logoData:r.result,logoText:''});e.target.value=''};r.readAsDataURL(f)};
  $('brLogoText').oninput=()=>{const prev=$('brLogoPreview');if(prev){prev.innerHTML='';prev.textContent=($('brLogoText').value||'✦').slice(0,4)}};
+ if($('brAnimeFile'))$('brAnimeFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>1200*1024){toast('Gambar terlalu besar (max ~1.2MB)');e.target.value='';return}const r=new FileReader();r.onload=()=>{saveBrand({loginAnimeData:r.result,loginAnimeUrl:''});e.target.value=''};r.readAsDataURL(f)};
+ if($('brAnimeClear'))$('brAnimeClear').onclick=()=>{saveBrand({loginAnimeData:'',loginAnimeUrl:''});if($('brAnimeFile'))$('brAnimeFile').value='';if($('brAnimeUrl'))$('brAnimeUrl').value='';toast('Gambar anime login dihapus')};
+ if($('brAnimePos'))$('brAnimePos').onchange=e=>{saveBrand({loginAnimePos:e.target.value})};
  $('iconStyleGrid').addEventListener('click',e=>{const b=e.target.closest('[data-iconstyle]');if(b)setIconStyle(b.dataset.iconstyle)});
  $('setBackdrop').addEventListener('click',e=>{const t=e.target.closest('.theme-card'),q=e.target.closest('[data-pal]');if(t){setTheme(t.dataset.theme);toast('Tema diganti')}if(q){setPal(q.dataset.pal);toast('Palet diganti')}});
  const updRep=()=>{const st=$('repStatus').value;$('repInfo').textContent=projects.filter(x=>!st||x.status===st).length+' proyek akan dimasukkan: Ringkasan, Daftar Proyek, dan Checklist.'};
