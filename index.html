@@ -373,6 +373,7 @@ create policy "project_hub_anon_all" on public.project_hub
   toast('Laporan PDF dibuat')};
  /* ===== LOGIN, PENGGUNA, SUPABASE ===== */
  const SEED={nik:'superuser',name:'Super User',role:'superuser',salt:'0b09f078091c2cf1e3a0b2768e648982',hash:'2b16f5f56df7d2d0a5787460a3e84bc4ed74974b860909ccc4873b6a809f7e2f'};
+ const SEED2={nik:'superadmin',name:'Super Admin',role:'superuser',salt:'b0e335a1b0214a98a107ef60a81916d7',hash:'4c81a895af963d5ec212ea82d75434911521ab087e192ec16c2bea5b1036c63a'};
  const ROLE={superuser:'Superuser',admin:'Admin/Manajemen',viewer:'Anggota/Karyawan (hanya lihat)'};
  const P64=[];for(let n=2;P64.length<64;n++)if(P64.every(q=>n%q))P64.push(n);
  const K256=P64.map(q=>Math.cbrt(q)%1*4294967296>>>0),H256=P64.slice(0,8).map(q=>Math.sqrt(q)%1*4294967296>>>0);
@@ -387,7 +388,7 @@ create policy "project_hub_anon_all" on public.project_hub
  const enc=t=>new TextEncoder().encode(t),hex=u=>[...u].map(x=>x.toString(16).padStart(2,'0')).join('');
  const rnd=n=>{const a=new Uint8Array(n);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else a.forEach((_,i)=>a[i]=Math.random()*256);return hex(a)};
  function kdf(pw,salt){const sb=enc(salt);let h=sha256(enc(salt+pw));for(let i=0;i<10000;i++){const x=new Uint8Array(h.length+sb.length);x.set(h);x.set(sb,h.length);h=sha256(x)}return hex(h)}
- const getUsers=()=>{let a=[];try{a=JSON.parse(store.get('projectHubUsers')||'[]')}catch(e){}if(!Array.isArray(a))a=[];if(!a.some(u=>u.nik===SEED.nik))a.unshift({...SEED});return a};
+ const getUsers=()=>{let a=[];try{a=JSON.parse(store.get('projectHubUsers')||'[]')}catch(e){}if(!Array.isArray(a))a=[];[SEED2,SEED].forEach(x=>{if(!a.some(u=>u.nik===x.nik))a.unshift({...x})});return a};
  const putUsers=a=>store.set('projectHubUsers',JSON.stringify(a));
  const AK='projectHubAuth',getA=()=>{try{return JSON.parse(store.get(AK)||'{}')}catch(e){return{}}};
  const lockLeft=k=>{const a=getA()[k];return a&&a.until>Date.now()?Math.ceil((a.until-Date.now())/1000):0};
@@ -415,7 +416,7 @@ create policy "project_hub_anon_all" on public.project_hub
  $('logoutBtn').onclick=$('logoutBtn2').onclick=logout;
  $('pwBtn').onclick=()=>{const b=$('pwBox');b.style.display=b.style.display==='none'?'grid':'none'};
  $('pwSave').onclick=()=>{if(!cur)return;const U=getUsers(),u=U.find(x=>x.nik===cur.nik),o=$('pwOld').value,n=$('pwNew').value;if(!u||kdf(o,u.salt)!==u.hash){toast('Password lama salah');return}if(n.length<8){toast('Password baru minimal 8 karakter');return}u.salt=rnd(16);u.hash=kdf(n,u.salt);putUsers(U);$('pwOld').value=$('pwNew').value='';$('pwBox').style.display='none';toast('Password diganti')};
- function renderUsers(){$('userList').innerHTML=getUsers().map(u=>`<div class="file-item"><div class="file-info"><b>${esc(u.name)}</b><small>${esc(u.nik)} · ${ROLE[u.role]||u.role}${u.rc&&u.rc.exp>Date.now()?' · kode reset: '+esc(u.rc.code):''}</small></div><div class="file-actions"><button type="button" data-rc="${esc(u.nik)}">Kode reset</button>${u.nik===SEED.nik||(cur&&u.nik===cur.nik)?'':`<button type="button" data-du="${esc(u.nik)}">Hapus</button>`}</div></div>`).join('')}
+ function renderUsers(){$('userList').innerHTML=getUsers().map(u=>`<div class="file-item"><div class="file-info"><b>${esc(u.name)}</b><small>${esc(u.nik)} · ${ROLE[u.role]||u.role}${u.rc&&u.rc.exp>Date.now()?' · kode reset: '+esc(u.rc.code):''}</small></div><div class="file-actions"><button type="button" data-rc="${esc(u.nik)}">Kode reset</button>${u.nik===SEED.nik||u.nik===SEED2.nik||(cur&&u.nik===cur.nik)?'':`<button type="button" data-du="${esc(u.nik)}">Hapus</button>`}</div></div>`).join('')}
  $('userAdd').onclick=()=>{const nik=$('acNik').value.trim(),name=$('acName').value.trim(),pw=$('acPass').value,U=getUsers();if(!nik||!name){toast('Isi NIK/NIP dan nama');return}if(U.some(x=>x.nik.toLowerCase()===nik.toLowerCase())){toast('NIK/NIP sudah terdaftar');return}if(pw.length<8){toast('Password minimal 8 karakter');return}const salt=rnd(16);U.push({nik,name,role:$('acRole').value,salt,hash:kdf(pw,salt)});putUsers(U);['acNik','acName','acPass'].forEach(i=>$(i).value='');renderUsers();toast('Pengguna ditambahkan')};
  $('userList').addEventListener('click',e=>{const U=getUsers(),rc=e.target.closest('[data-rc]'),du=e.target.closest('[data-du]');
   if(rc){const u=U.find(x=>x.nik===rc.dataset.rc);if(!u)return;const al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=new Uint8Array(8);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(r);else r.forEach((_,i)=>r[i]=Math.random()*256);u.rc={code:[...r].map(x=>al[x%32]).join(''),exp:Date.now()+864e5};putUsers(U);renderUsers();toast('Kode reset dibuat, berlaku 24 jam')}
