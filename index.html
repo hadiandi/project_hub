@@ -129,14 +129,15 @@ html[data-palette="corp"]{--pri:linear-gradient(135deg,#4f8cff,#2563eb 55%,#1d4e
 html[data-palette="warm"]{--pri:linear-gradient(135deg,#ffb066,#ff7a3d 55%,#e5533d);--accent:#d9522b}
 html[data-palette="mono"]{--pri:linear-gradient(135deg,#666,#222);--accent:#222}
 html[data-theme="glass"][data-palette]{--accent:#fff}html[data-theme="cyber"][data-palette]{--accent:#00f0ff}html[data-theme="retro"][data-palette]{--accent:#000080}
-.login{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:1.1fr 1fr;background:var(--page);color:var(--ink)}.login.hide{display:none}
-.login-art{background:var(--pri);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative;overflow:hidden}.login-art:before,.login-art:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}.login-art:before{width:320px;height:320px;right:-110px;top:-90px}.login-art:after{width:220px;height:220px;left:-80px;bottom:-70px}
-.login-art>*{position:relative;z-index:1}.login-art h1{margin:0;font-size:34px;letter-spacing:.5px}.login-art p{margin:0;opacity:.9;max-width:340px;line-height:1.6}.login-art ul{margin:6px 0 0;padding-left:18px;line-height:1.9;opacity:.92;font-size:14px}
-.login-form{display:grid;place-items:center;padding:24px}.login-form form{width:min(380px,100%);display:flex;flex-direction:column;gap:14px}.login-form h2{margin:0;font-size:26px}
+.login{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:1.15fr 1fr;background:radial-gradient(circle at 12% 18%,#ff7eb3 0,transparent 42%),radial-gradient(circle at 88% 12%,#5b8cff 0,transparent 40%),radial-gradient(circle at 70% 88%,#ffb347 0,transparent 38%),radial-gradient(circle at 20% 80%,#7dffb3 0,transparent 36%),#ff5e9a;color:#3b1f36}.login.hide{display:none}
+.login-art{background:linear-gradient(145deg,#ff4d9a 0%,#ff6b4a 45%,#ff9f1a 100%);color:#fff;padding:52px 44px;display:flex;flex-direction:column;justify-content:center;gap:16px;position:relative;overflow:hidden;box-shadow:18px 0 40px rgba(120,20,70,.35),inset 8px 8px 20px rgba(255,255,255,.28),inset -10px -12px 24px rgba(160,20,80,.35)}.login-art:before,.login-art:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.18);box-shadow:inset 6px 6px 14px rgba(255,255,255,.35),inset -8px -8px 18px rgba(0,0,0,.12)}.login-art:before{width:340px;height:340px;right:-120px;top:-100px}.login-art:after{width:240px;height:240px;left:-90px;bottom:-80px}
+.login-art>*{position:relative;z-index:1}.login-logo-wrap{display:flex;align-items:center;gap:16px;margin-bottom:6px}.login-logo{width:72px;height:72px;border-radius:22px;background:linear-gradient(145deg,#fff,#ffe0ef);display:grid;place-items:center;font-size:34px;box-shadow:10px 12px 22px rgba(120,20,60,.4),inset -5px -6px 12px rgba(180,40,90,.25),inset 5px 5px 12px #fff;overflow:hidden;flex-shrink:0}.login-logo img{width:100%;height:100%;object-fit:cover}.login-art h1{margin:0;font-size:36px;letter-spacing:-.5px;text-shadow:0 3px 0 rgba(120,20,60,.25)}.login-art .login-author{font-size:13px;font-weight:700;opacity:.92;margin-top:2px}.login-art .login-author:empty{display:none}.login-art p{margin:0;opacity:.95;max-width:360px;line-height:1.65;font-size:14px}.login-art ul{margin:8px 0 0;padding-left:18px;line-height:1.95;opacity:.95;font-size:14px;font-weight:600}
+.login-form{display:grid;place-items:center;padding:28px;background:linear-gradient(160deg,#fff5fa 0%,#ffe8f2 55%,#fff0e6 100%)}.login-form form{width:min(400px,100%);display:flex;flex-direction:column;gap:15px;padding:28px 26px;border-radius:28px;background:linear-gradient(145deg,#fff,#ffe9f2);box-shadow:14px 16px 32px rgba(180,60,110,.28),-8px -8px 20px rgba(255,255,255,.9),inset 4px 4px 10px rgba(255,255,255,.95),inset -5px -6px 12px rgba(220,120,160,.18)}.login-form h2{margin:0;font-size:28px;color:#4a2040;letter-spacing:-.4px}.login-form .section-sub{color:#9a6a82}.login-form .field label{color:#7a4a62}.login-form .field input{background:linear-gradient(145deg,#fff,#ffeef5)!important;box-shadow:inset 5px 6px 12px rgba(200,100,140,.22),inset -4px -4px 10px #fff!important;border-radius:16px!important}.login-form .primary{background:linear-gradient(145deg,#ff6bb5,#ff3d8a 50%,#ff7a45)!important;box-shadow:8px 10px 20px rgba(255,80,140,.45),inset -4px -4px 10px rgba(180,20,70,.3),inset 4px 4px 10px rgba(255,255,255,.4)!important;border-radius:16px!important;font-size:15px;padding:14px 18px}.login-form .primary:hover{filter:brightness(1.06);transform:translateY(-2px)}.login-form .secondary,.login-form .pw button{background:linear-gradient(145deg,#fff,#ffe3ee)!important;box-shadow:5px 6px 12px rgba(200,100,140,.25),inset -3px -3px 8px rgba(220,120,160,.2),inset 3px 3px 8px #fff!important;border-radius:12px!important;color:#8a4a6a}
 .pw{position:relative;display:flex}.pw input{flex:1;padding-right:52px}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:6px 10px;border-radius:10px}
-.lg-msg{min-height:18px;font-size:12.5px;font-weight:600;line-height:1.5}.lg-link{background:none!important;box-shadow:none!important;color:var(--accent)!important;font-size:13px;font-weight:700;padding:6px}
+.lg-msg{min-height:18px;font-size:12.5px;font-weight:600;line-height:1.5}.lg-link{background:none!important;box-shadow:none!important;color:#d6457a!important;font-size:13px;font-weight:700;padding:6px}
 .lg-rs{display:none}
-@media(max-width:800px){.login{grid-template-columns:1fr;grid-template-rows:auto 1fr}.login-art{padding:22px 24px}.login-art ul,.login-art svg{display:none}.login-art h1{font-size:24px}}
+@media(max-width:800px){.login{grid-template-columns:1fr;grid-template-rows:auto 1fr}.login-art{padding:26px 22px}.login-art ul{display:none}.login-art h1{font-size:26px}.login-logo{width:56px;height:56px;font-size:26px;border-radius:18px}.login-form form{padding:22px 18px;border-radius:24px}}
+.ico-svg{display:inline-block;vertical-align:middle;flex-shrink:0}.ico-emoji{display:inline-block;vertical-align:middle;line-height:1}.nav button .ico{display:inline-flex;align-items:center;justify-content:center;width:22px}.stat-icon{display:inline-flex!important;align-items:center;justify-content:center}.brand-mark{overflow:hidden}
 body[data-role="viewer"] #addBtn,body[data-role="viewer"] [data-edit],body[data-role="viewer"] [data-plan],body[data-role="viewer"] [data-check],body[data-role="viewer"] [data-files],body[data-role="viewer"] #restoreBtn,body[data-role="viewer"] #wzTabs .wz-tab:not(:last-child),body[data-role="viewer"] #wzPrev,body[data-role="viewer"] #wzAutoBar{display:none!important}
 body:not([data-role="superuser"]) .su-only{display:none!important}
 .pv{overflow-x:auto}.pv-ui{border-radius:14px;padding:12px;font-size:12px;min-width:280px}.pv-in{border:1px solid rgba(128,128,128,.35);border-radius:8px;padding:6px 8px;font-size:11px;background:rgba(255,255,255,.6);color:#444}
@@ -149,7 +150,21 @@ body:not([data-role="superuser"]) .su-only{display:none!important}
 </head>
 <body>
 <div class="login" id="loginScreen">
- <div class="login-art"><svg viewBox="0 0 220 160" width="220" aria-hidden="true"><rect x="10" y="20" width="200" height="120" rx="14" fill="rgba(255,255,255,.2)"/><rect x="10" y="20" width="200" height="22" rx="14" fill="rgba(255,255,255,.35)"/><circle cx="26" cy="31" r="4" fill="#fff"/><circle cx="40" cy="31" r="4" fill="#fff"/><rect x="28" y="58" width="70" height="12" rx="6" fill="#fff" opacity=".8"/><rect x="28" y="80" width="120" height="10" rx="5" fill="#fff" opacity=".5"/><rect x="28" y="100" width="90" height="10" rx="5" fill="#fff" opacity=".5"/><circle cx="170" cy="105" r="22" fill="#fff" opacity=".92"/><path d="M160 105l8 8 14-16" stroke="#6258df" stroke-width="5" fill="none" stroke-linecap="round"/></svg><h1>✦ PROJECT HUB</h1><p>Ubah ide menjadi web app yang siap diuji coba, dari perencanaan sampai checklist.</p><ul><li>Perencanaan 6 tahap</li><li>Prompt AI otomatis</li><li>Checklist dan laporan Excel/PDF</li></ul></div>
+ <div class="login-art">
+  <div class="login-logo-wrap">
+   <div class="login-logo" id="loginLogo">✦</div>
+   <div>
+    <h1 id="loginAppName">PROJECT HUB</h1>
+    <div class="login-author" id="loginAuthor"></div>
+   </div>
+  </div>
+  <p id="loginTagline">Ubah ide menjadi web app yang siap diuji coba, dari perencanaan sampai checklist.</p>
+  <ul>
+   <li>Perencanaan 6 tahap</li>
+   <li>Prompt AI otomatis</li>
+   <li>Checklist dan laporan Excel/PDF</li>
+  </ul>
+ </div>
  <div class="login-form"><form id="loginForm" autocomplete="off" novalidate>
   <h2 id="lgTitle">Masuk</h2><p class="section-sub" id="lgSub" style="margin:0">Gunakan NIK/NIP dan password Anda.</p>
   <div class="field"><label>NIK / NIP</label><input id="lgUser" autocomplete="username" autocapitalize="none"></div>
@@ -224,6 +239,25 @@ body:not([data-role="superuser"]) .su-only{display:none!important}
 </div></div>
 <div class="modal-backdrop" id="setBackdrop"><div class="modal" style="width:min(580px,100%);max-height:90vh;overflow:auto">
  <div class="modal-head"><h2>⚙ Pengaturan</h2><button class="close" id="setClose">✕</button></div>
+ <div class="wz-g"><b>Identitas Aplikasi (Logo, Nama, Author)</b>
+  <div class="form-grid" style="margin-top:10px">
+   <div class="field full"><label>Nama Aplikasi</label><input id="brName" placeholder="PROJECT HUB"></div>
+   <div class="field full"><label>Author / Pengembang</label><input id="brAuthor" placeholder="Nama author atau studio"></div>
+   <div class="field full"><label>Tagline (teks di login)</label><input id="brTagline" placeholder="Ubah ide menjadi web app..."></div>
+   <div class="field full"><label>Logo (emoji atau teks singkat)</label><input id="brLogoText" placeholder="✦" maxlength="4"></div>
+   <div class="field full"><label>Atau unggah gambar logo</label><input type="file" id="brLogoFile" accept="image/*" style="font-size:12px"><div class="ex">PNG/JPG, disarankan kotak. Max ~800KB.</div></div>
+   <div class="field full" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div class="login-logo" id="brLogoPreview" style="width:48px;height:48px;font-size:22px;border-radius:14px">✦</div><button type="button" class="file-open" id="brSave">💾 Simpan identitas</button><button type="button" class="secondary" id="brReset">Reset bawaan</button></div>
+  </div>
+ </div>
+ <div class="wz-g"><b>Sistem Ikon Kustom</b>
+  <p class="section-sub" style="margin:0 0 10px">Pilih gaya ikon untuk navigasi, statistik, dan tombol.</p>
+  <div class="chips" id="iconStyleGrid">
+   <button type="button" class="chip" data-iconstyle="svg">SVG Outline</button>
+   <button type="button" class="chip" data-iconstyle="filled">SVG Filled</button>
+   <button type="button" class="chip" data-iconstyle="emoji">Emoji</button>
+  </div>
+  <div class="prompt-tip" style="margin-top:10px;font-size:11px">Pratinjau: <span id="iconPreview"></span></div>
+ </div>
  <div class="wz-g"><b>Gaya visual (tema utama)</b><div class="themes" id="themeGrid"></div></div>
  <div class="wz-g"><b>Palet warna</b><div class="chips" id="palGrid"></div></div>
  <div class="wz-g"><b>Akun</b><div class="section-sub" id="acInfo" style="margin:0 0 8px"></div><div class="chips"><button type="button" class="chip" id="pwBtn">🔑 Ganti password</button><button type="button" class="chip" id="logoutBtn2">⎋ Keluar</button></div>
@@ -284,6 +318,69 @@ create policy "project_hub_anon_all" on public.project_hub
  const $=id=>document.getElementById(id);
  let serverOnline=false, activeFileProject=null;
  const API='/api';
+ /* ===== SISTEM IKON KUSTOM ===== */
+ const ICON_KEY='projectHubIconStyle';
+ const ICONS={
+  grid:'<path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  play:'<circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4V8z"/>',
+  trend:'<path d="M3 17 9 11l4 4 8-8"/><path d="M14 7h6v6"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/>',
+  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',
+  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+  plan:'<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/>',
+  spark:'<path d="M12 3l1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5L12 3z"/>',
+  checklist:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+  files:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
+  report:'<path d="M3 3v18h18"/><path d="M7 16l4-4 4 4 5-6"/>',
+  more:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>'
+ };
+ const EMOJI={grid:'▦',check:'✓',play:'◷',trend:'↗',search:'⌕',plus:'＋',settings:'⚙',logout:'⎋',menu:'☰',plan:'▤',spark:'✦',checklist:'☑',files:'▣',report:'▤',more:'•••'};
+ function icon(name,size=18){
+  const style=store.get(ICON_KEY)||'svg';
+  if(style==='emoji') return `<span class="ico-emoji" style="font-size:${Math.max(14,size-2)}px">${EMOJI[name]||'•'}</span>`;
+  const path=ICONS[name]||ICONS.spark;
+  const stroke=style==='filled'?'0':'2';
+  const fill=style==='filled'?'currentColor':'none';
+  return `<svg class="ico-svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+ }
+ function setIconStyle(s){store.set(ICON_KEY,s);applyIcons();render();toast('Gaya ikon: '+(s==='emoji'?'Emoji':s==='filled'?'SVG Filled':'SVG Outline'))}
+ function applyIcons(){
+  const map=[['all','grid','Proyek'],['reportBtn','report','Laporan'],['settingsBtn','settings','Pengaturan'],['logoutBtn','logout','Keluar']];
+  map.forEach(([sel,n,lab])=>{
+   const btn=sel==='all'?document.querySelector('.nav [data-filter="all"]'):$(sel);
+   if(btn) btn.innerHTML=`<span class="ico">${icon(n,18)}</span>${lab}`;
+  });
+  document.querySelectorAll('.stat-icon').forEach((el,i)=>{el.innerHTML=icon(['grid','play','check','trend'][i],16)});
+  if($('menuBtn'))$('menuBtn').innerHTML=icon('menu',20);
+  const se=document.querySelector('.search span');if(se)se.innerHTML=icon('search',16);
+  if($('addBtn'))$('addBtn').innerHTML=`${icon('plus',16)} Proyek Baru`;
+  const sn=document.querySelector('.side-note b');if(sn)sn.innerHTML=`${icon('spark',14)} Urutan kerja`;
+  document.querySelectorAll('[data-iconstyle]').forEach(b=>b.classList.toggle('on',b.dataset.iconstyle===(store.get(ICON_KEY)||'svg')));
+  const prev=$('iconPreview');if(prev)prev.innerHTML=['grid','plan','spark','checklist','files','settings'].map(n=>icon(n,18)).join(' ');
+ }
+ /* ===== BRANDING (Logo, Nama, Author) ===== */
+ const BR_KEY='projectHubBrand';
+ const BR_DEF={name:'PROJECT HUB',author:'',tagline:'Ubah ide menjadi web app yang siap diuji coba, dari perencanaan sampai checklist.',logoText:'✦',logoData:''};
+ const getBrand=()=>{try{return{...BR_DEF,...JSON.parse(store.get(BR_KEY)||'{}')}}catch(e){return{...BR_DEF}}};
+ function applyBrand(){
+  const b=getBrand();
+  const setTxt=(id,v)=>{const el=$(id);if(el)el.textContent=v};
+  setTxt('loginAppName',b.name||BR_DEF.name);
+  setTxt('loginAuthor',b.author?('by '+b.author):'');
+  setTxt('loginTagline',b.tagline||BR_DEF.tagline);
+  const renderLogo=el=>{if(!el)return;if(b.logoData){el.innerHTML='';const img=document.createElement('img');img.src=b.logoData;img.alt='Logo';el.appendChild(img)}else el.textContent=b.logoText||'✦'};
+  renderLogo($('loginLogo'));renderLogo($('brLogoPreview'));
+  const bm=document.querySelector('.brand-mark');if(bm){if(b.logoData){bm.innerHTML='';const img=document.createElement('img');img.src=b.logoData;img.alt='';img.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:inherit';bm.appendChild(img)}else bm.textContent=b.logoText||'✦'}
+  const bs=document.querySelector('.brand strong');if(bs)bs.textContent=b.name||BR_DEF.name;
+  const bsm=document.querySelector('.brand small');if(bsm)bsm.textContent=b.author?('by '+b.author):'Workspace pribadi';
+  const ft=document.querySelector('.footer');if(ft)ft.textContent=(b.name||'PROJECT HUB')+' • Data proyek dan file dikelola melalui server kantor';
+  document.title=(b.name||'PROJECT HUB')+' — Ide & Proyek';
+  if($('brName')){$('brName').value=b.name||'';$('brAuthor').value=b.author||'';$('brTagline').value=b.tagline||'';$('brLogoText').value=b.logoText||'✦'}
+ }
+ function saveBrand(partial){const next={...getBrand(),...partial};store.set(BR_KEY,JSON.stringify(next));applyBrand();toast('Identitas aplikasi disimpan')}
  let sbReady=false,sbSaveTimer=null;
  const save=()=>{
    store.set(KEY,JSON.stringify(projects));
@@ -343,13 +440,13 @@ create policy "project_hub_anon_all" on public.project_hub
   $('listTitle').textContent=currentFilter==='all'?'Semua Proyek':currentFilter;
   $('listSub').textContent=`Menampilkan ${list.length} dari ${projects.length} proyek`;
   $('projectGrid').innerHTML=list.length?list.map(p=>`<article class="project-card" data-id="${p.id}">
-   <div class="card-top"><span class="category">${esc(p.category)}</span><button class="more" data-edit="${p.id}" aria-label="Edit proyek">•••</button></div>
+   <div class="card-top"><span class="category">${esc(p.category)}</span><button class="more" data-edit="${p.id}" aria-label="Edit proyek">${icon('more',16)}</button></div>
    <h3>${esc(p.name)}</h3><p class="desc">${esc(p.desc||'Belum ada deskripsi. Klik untuk menambahkan detail proyek.')}</p>
    <div class="meta"><span>PROGRES</span><b>${Math.max(0,Math.min(100,+p.progress||0))}%</b></div><div class="progress"><span style="width:${Math.max(0,Math.min(100,+p.progress||0))}%"></span></div>
    <div class="card-foot"><span class="status ${statusClass(p.status)}">${esc(p.status)}</span><span class="priority">Prioritas: <b>${esc(p.priority)}</b></span></div>
-   <div class="card-actions"><button class="file-open" data-plan="${p.id}">▤ Perencanaan ${STEPS.filter(x=>stepDone(p,x.id)).length}/${STEPS.length}</button><button class="file-open" data-prompt="${p.id}">✦ Prompt AI</button><button class="file-open" data-check="${p.id}">☑ Checklist ${(p.tasks||[]).filter(t=>t.done).length}/${(p.tasks||[]).length}</button><button class="file-open" data-files="${p.id}">▣ Kelola File</button></div>
+   <div class="card-actions"><button class="file-open" data-plan="${p.id}">${icon('plan',14)} Perencanaan ${STEPS.filter(x=>stepDone(p,x.id)).length}/${STEPS.length}</button><button class="file-open" data-prompt="${p.id}">${icon('spark',14)} Prompt AI</button><button class="file-open" data-check="${p.id}">${icon('checklist',14)} Checklist ${(p.tasks||[]).filter(t=>t.done).length}/${(p.tasks||[]).length}</button><button class="file-open" data-files="${p.id}">${icon('files',14)} Kelola File</button></div>
    <div class="meta" style="margin:13px 0 0"><span>◷ ${p.due?new Date(p.due+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'Tanpa target'}</span><span>${(p.tasks||[]).filter(t=>t.done).length}/${(p.tasks||[]).length} tugas</span></div>
-  </article>`).join(''):`<div class="empty"><div class="big">✦</div><b>${projects.length?'Tidak ada proyek yang cocok':'Belum ada proyek'}</b><span>${projects.length?'Coba ubah kata kunci atau filter.':'Mulai simpan ide pertama Anda dengan tombol Proyek Baru.'}</span></div>`;
+  </article>`).join(''):`<div class="empty"><div class="big">${icon('spark',36)}</div><b>${projects.length?'Tidak ada proyek yang cocok':'Belum ada proyek'}</b><span>${projects.length?'Coba ubah kata kunci atau filter.':'Mulai simpan ide pertama Anda dengan tombol Proyek Baru.'}</span></div>`;
  }
  const STD=["[Perancangan] Tetapkan tujuan dan ruang lingkup (MVP dan tambahan)","[Perancangan] Rancang role, modul, menu, dan alur kerja","[Perancangan] Putuskan tampilan dan buat sketsa halaman utama","[Perancangan] Pilih teknologi, database, dan hosting","[Fondasi] Rancang database dan data awal (seed)","[Fondasi] Siapkan proyek, server, dan Git","[Fondasi] Bangun login, role, dan otorisasi","[Pembangunan] Bangun kerangka: layout, menu, routing, CRUD dasar","[Pembangunan] Isi logika per modul, satu per satu","[Pembangunan] Tambah laporan, ekspor/impor, notifikasi, audit log, backup","[Siap Uji] Uji internal semua role dan layar HP","[Siap Uji] Siapkan data uji dan akun contoh","[Siap Uji] Deploy ke server uji dan buat panduan singkat","[Siap Uji] Uji coba pengguna (UAT) dan catat masukan"];
  const IDEAS={POS:["Aplikasi POS dan kasir","Mencatat penjualan di kasir, stok otomatis berkurang, cetak struk, dan laporan penjualan harian.","Node.js, SQLite"],Kasir:["Aplikasi kasir shift dan kas","Mengelola transaksi kasir, buka/tutup shift, selisih kas, dan rekap setoran harian.","HTML, JavaScript, SQLite"],Pertokoan:["Aplikasi manajemen toko dan cabang","Mengelola produk, stok antar cabang, penjualan, pembelian supplier, dan laporan toko.","Node.js, PostgreSQL"],Kesehatan:["Aplikasi klinik dan rekam medis","Mencatat pendaftaran pasien, pemeriksaan, resep obat, dan laporan kunjungan klinik dengan akses data medis terbatas untuk tenaga medis.","Node.js, PostgreSQL"],Kantin:["Aplikasi kasir dan stok kantin","Mencatat penjualan harian, stok bahan, pembelian ke pemasok, dan laporan laba rugi kantin.","Node.js, SQLite"],Game:["Game web sederhana","Game berbasis browser dengan skor, level, dan papan peringkat pemain.","HTML, JavaScript, Canvas"],Pendidikan:["Aplikasi kesiswaan dan akademik","Mengelola data siswa, kehadiran, nilai, dan komunikasi sekolah dengan orang tua.","Node.js, PostgreSQL"],HRIS:["Aplikasi HRIS karyawan","Mengelola data karyawan, absensi, cuti, dan dokumen dalam satu aplikasi agar HRD tidak lagi memakai banyak file Excel.","Node.js, SQLite, HTML"],Payroll:["Aplikasi payroll dan slip gaji","Menghitung gaji, tunjangan, dan potongan, lalu menerbitkan slip gaji otomatis setiap bulan.","Node.js, PostgreSQL"],Koperasi:["Web App Koperasi Karyawan (Kopkarin)","Mengelola anggota, simpanan, pinjaman, potong gaji, dan SHU koperasi karyawan.","Node.js, Express, SQLite"],Inventory:["Aplikasi stok gudang","Mencatat barang masuk, keluar, dan stok minimum dengan laporan mutasi harian.","Node.js, SQLite"],Purchasing:["Aplikasi pengajuan pembelian","Alur permintaan, persetujuan bertingkat, dan pencatatan pembelian barang.","Node.js, PostgreSQL"],Marketing:["Dashboard kampanye dan prospek","Memantau prospek, kampanye, dan hasil penjualan dalam satu dashboard.","HTML, JavaScript, Supabase"],Infrastruktur:["Monitoring server dan aset IT","Mendata aset IT, jadwal perawatan, dan status server.","Node.js, SQLite"],Lainnya:["Pencatat ide dan tugas tim","Menyimpan ide, membagi tugas, dan memantau progres tim.","HTML, JavaScript"]};
@@ -361,8 +458,13 @@ create policy "project_hub_anon_all" on public.project_hub
  const mark=()=>{const h=document.documentElement;document.querySelectorAll('.theme-card').forEach(b=>b.classList.toggle('on',b.dataset.theme===h.dataset.theme));document.querySelectorAll('[data-pal]').forEach(b=>b.classList.toggle('on',b.dataset.pal===(h.dataset.palette||'auto')))};
  const setTheme=t=>{document.documentElement.dataset.theme=t;store.set('projectHubTheme',t);mark()};
  const setPal=k=>{document.documentElement.dataset.palette=k;store.set('projectHubPalette',k);mark()};
- $('settingsBtn').onclick=()=>{mark();renderUsers();sbFill();$('setBackdrop').classList.add('show');$('sidebar').classList.remove('open')};
+ $('settingsBtn').onclick=()=>{mark();renderUsers();sbFill();applyBrand();applyIcons();$('setBackdrop').classList.add('show');$('sidebar').classList.remove('open')};
  $('setClose').onclick=()=>$('setBackdrop').classList.remove('show');
+ $('brSave').onclick=()=>{const logoText=($('brLogoText').value||'✦').trim().slice(0,4);saveBrand({name:($('brName').value||'PROJECT HUB').trim(),author:($('brAuthor').value||'').trim(),tagline:($('brTagline').value||BR_DEF.tagline).trim(),logoText})};
+ $('brReset').onclick=()=>{if(confirm('Kembalikan nama, author, logo ke bawaan?')){store.set(BR_KEY,JSON.stringify(BR_DEF));applyBrand();toast('Identitas direset')}};
+ $('brLogoFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>800*1024){toast('Logo terlalu besar (max ~800KB)');e.target.value='';return}const r=new FileReader();r.onload=()=>{saveBrand({logoData:r.result,logoText:''});e.target.value=''};r.readAsDataURL(f)};
+ $('brLogoText').oninput=()=>{const prev=$('brLogoPreview');if(prev){prev.innerHTML='';prev.textContent=($('brLogoText').value||'✦').slice(0,4)}};
+ $('iconStyleGrid').addEventListener('click',e=>{const b=e.target.closest('[data-iconstyle]');if(b)setIconStyle(b.dataset.iconstyle)});
  $('setBackdrop').addEventListener('click',e=>{const t=e.target.closest('.theme-card'),q=e.target.closest('[data-pal]');if(t){setTheme(t.dataset.theme);toast('Tema diganti')}if(q){setPal(q.dataset.pal);toast('Palet diganti')}});
  const updRep=()=>{const st=$('repStatus').value;$('repInfo').textContent=projects.filter(x=>!st||x.status===st).length+' proyek akan dimasukkan: Ringkasan, Daftar Proyek, dan Checklist.'};
  $('reportBtn').onclick=()=>{updRep();$('repBackdrop').classList.add('show');$('sidebar').classList.remove('open')};
@@ -748,6 +850,8 @@ Mulai dari Tahap 1. Tampilkan pemahaman kebutuhan, daftar informasi yang belum a
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeFiles();closeWz();closeCk();$('setBackdrop').classList.remove('show');$('repBackdrop').classList.remove('show');}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){$('searchInput').focus();e.preventDefault()}});
  // Sample projects are intentionally not inserted: workspace starts clean.
  sbFill();
+ applyBrand();
+ applyIcons();
  render();
  loadServerProjects();
  if(window.gsap){gsap.from('.welcome',{y:16,opacity:0,duration:.65,ease:'power3.out'});gsap.from('.stat',{y:15,opacity:0,duration:.5,stagger:.08,delay:.12,ease:'power2.out'});}
