@@ -284,12 +284,24 @@ create policy "project_hub_anon_all" on public.project_hub
  const $=id=>document.getElementById(id);
  let serverOnline=false, activeFileProject=null;
  const API='/api';
+ let sbReady=false,sbSaveTimer=null;
  const save=()=>{
    store.set(KEY,JSON.stringify(projects));
    const w=$('storeWarn');if(w)w.style.display=storeOK?'none':'block';
-   if(serverOnline) fetch(API+'/projects',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({projects})})
-     .then(r=>{if(!r.ok)throw Error('Gagal menyimpan');setServerState(true)})
-     .catch(()=>setServerState(false));
+   if(sbReady){
+     clearTimeout(sbSaveTimer);
+     sbSaveTimer=setTimeout(async()=>{
+       try{
+         const now=new Date().toISOString();
+         if(projects.length) await sb('{t}?on_conflict=id',{
+           method:'POST',
+           headers:{Prefer:'resolution=merge-duplicates,return=minimal'},
+           body:JSON.stringify(projects.map(x=>({id:String(x.id),data:x,updated_at:now})))
+         });
+         setServerState(true);
+       }catch(e){setServerState(false);console.error('Supabase save:',e)}
+     },250);
+   }
  };
  const setServerState=online=>{
    serverOnline=online;
@@ -302,22 +314,20 @@ create policy "project_hub_anon_all" on public.project_hub
  };
  async function loadServerProjects(){
    try{
-     const r=await fetch(API+'/projects',{cache:'no-store'});
-     if(!r.ok)throw Error('API tidak tersedia');
-     const data=await r.json();
-     const serverProjects=Array.isArray(data.projects)?data.projects:[];
-     const localProjects=readLocal();
-     // First connection: migrate browser-only projects to the server if the server is empty.
-     if(serverProjects.length===0 && localProjects.length>0){
-       const migrated=await fetch(API+'/projects',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({projects:localProjects})});
-       if(!migrated.ok)throw Error('Migrasi data lokal gagal');
-       projects=localProjects;
-     }else{
-       projects=serverProjects;
-     }
+     const rows=await sb('{t}?select=id,data&order=updated_at.desc');
+     if(!Array.isArray(rows))throw Error('Respons Supabase tidak valid');
+     projects=rows.map(r=>r.data).filter(Boolean);
      store.set(KEY,JSON.stringify(projects));
-     setServerState(true);render();
-   }catch(e){setServerState(false);render();}
+     sbReady=true;
+     setServerState(true);
+     render();
+   }catch(e){
+     sbReady=false;
+     console.error('Supabase load:',e);
+     setServerState(false);
+     render();
+     toast('Supabase gagal dimuat: '+e.message);
+   }
  }
 
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -439,7 +449,7 @@ create policy "project_hub_anon_all" on public.project_hub
  $('sbSave').onclick=()=>{try{store.set(SBK,JSON.stringify(sbRead()));sbMsg('Pengaturan Supabase disimpan di perangkat ini.')}catch(e){sbMsg(e.message,1)}};
  $('sbTest').onclick=()=>sbDo('Menguji koneksi',async()=>{await sb('{t}?select=id&limit=1');sbMsg('✓ Terhubung ke Supabase dan tabel ditemukan.')});
  $('sbPush').onclick=()=>sbDo('Mengirim data',async()=>{const now=new Date().toISOString();await sb('{t}?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(projects.map(x=>({id:x.id,data:x,updated_at:now})))});sbMsg('✓ '+projects.length+' proyek dikirim ke Supabase.')});
- $('sbPull').onclick=()=>sbDo('Mengambil data',async()=>{const rows=await sb('{t}?select=id,data');if(!Array.isArray(rows))throw new Error('Respons tidak valid');if(!confirm('Gabungkan '+rows.length+' proyek dari Supabase? Proyek dengan ID sama akan ditimpa.')){sbMsg('Dibatalkan.');return}const ids=new Set(rows.map(r=>r.id));projects=[...rows.map(r=>r.data),...projects.filter(x=>!ids.has(x.id))];save();render();sbMsg('✓ '+rows.length+' proyek diambil dari Supabase.')});
+ $('sbPull').onclick=()=>sbDo('Mengambil data',async()=>{const rows=await sb('{t}?select=id,data');if(!Array.isArray(rows))throw new Error('Respons tidak valid');if(!confirm('Gabungkan '+rows.length+' proyek dari Supabase? Proyek dengan ID sama akan ditimpa.')){sbMsg('Dibatalkan.');return}const ids=new Set(rows.map(r=>r.id));projects=[...rows.map(r=>r.data),...projects.filter(x=>!ids.has(x.id))];store.set(KEY,JSON.stringify(projects));sbReady=true;render();sbMsg('✓ '+rows.length+' proyek diambil dari Supabase.')});
  $('sbCopy').onclick=async()=>{toast(await copyText($('sbSql').value)?'SQL disalin':'Salin manual dari kotak SQL')};
  try{const S=JSON.parse(store.get('projectHubSession')||'null');if(S&&S.exp>Date.now()){const u=getUsers().find(x=>x.nik===S.nik);if(u)enter(u,true)}}catch(e){}
  $('ideaBtn').onclick=()=>{const c=$('pCategory').value,[n,d,t]=IDEAS[c]||IDEAS.Lainnya;let k=0;if(!$('pName').value.trim()){$('pName').value=n;k++}if(!$('pDesc').value.trim()){$('pDesc').value=d;k++}if(!$('pTools').value.trim()){$('pTools').value=t;k++}toast(k?'Ide kategori '+c+' diisi. Ubah sesuai kebutuhan':'Kolom sudah terisi. Kosongkan dulu untuk mendapat ide')};
@@ -737,6 +747,7 @@ Mulai dari Tahap 1. Tampilkan pemahaman kebutuhan, daftar informasi yang belum a
  $('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeFiles();closeWz();closeCk();$('setBackdrop').classList.remove('show');$('repBackdrop').classList.remove('show');}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){$('searchInput').focus();e.preventDefault()}});
  // Sample projects are intentionally not inserted: workspace starts clean.
+ sbFill();
  render();
  loadServerProjects();
  if(window.gsap){gsap.from('.welcome',{y:16,opacity:0,duration:.65,ease:'power3.out'});gsap.from('.stat',{y:15,opacity:0,duration:.5,stagger:.08,delay:.12,ease:'power2.out'});}
