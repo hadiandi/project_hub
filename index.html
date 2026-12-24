@@ -231,7 +231,7 @@ html[data-palette="aurora"]{--pri:linear-gradient(135deg,#b59cff,#f58fd8 55%,#7f
 .quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}.qk{padding:16px;border-radius:18px;background:var(--btn-bg);box-shadow:var(--btn-sh);text-align:left;color:var(--ink)}.qk b{display:block;font-size:14px;margin-bottom:3px}.qk small{color:var(--muted);font-size:11px}
 .hr{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--in-bg);box-shadow:var(--in-sh);margin-bottom:8px;cursor:pointer;color:var(--ink)}.hr b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hr small{color:var(--muted);font-size:11px}.hr .bar{flex:0 0 38%;height:8px;border-radius:4px;background:rgba(128,128,128,.22);overflow:hidden}.hr .bar i{display:block;height:100%;background:var(--pri)}.hr span{font-size:12px;font-weight:700;min-width:34px;text-align:right}
 
-/* v2.2: menu sidebar, login & tahapan gaya halaman anggota */
+/* v2.4: menu sidebar, login & tahapan gaya halaman anggota */
 @media screen{
 .login:not(.hide){display:flex!important;flex-direction:column;overflow:auto}
 .login-art,.login-art.has-anime{flex:none;justify-content:center!important;align-items:center;text-align:center;padding:22px 16px 64px!important;min-height:190px;border-radius:0 0 28px 28px}
@@ -257,7 +257,7 @@ html[data-palette="aurora"]{--pri:linear-gradient(135deg,#b59cff,#f58fd8 55%,#7f
    <div class="login-logo" id="loginLogo">✦</div>
    <div>
     <h1 id="loginAppName">PROJECT HUB</h1>
-    <div class="login-author" id="loginAuthor"></div><small>Versi 2.2</small>
+    <div class="login-author" id="loginAuthor"></div><small>Versi 2.4</small>
    </div>
   </div>
   <p id="loginTagline">Ubah ide menjadi web app yang siap diuji coba, dari perencanaan sampai checklist.</p>
@@ -280,7 +280,7 @@ html[data-palette="aurora"]{--pri:linear-gradient(135deg,#b59cff,#f58fd8 55%,#7f
 </div>
 <div class="app">
 <aside class="sidebar" id="sidebar">
- <div class="brand"><div class="brand-mark">✦</div><div><strong>PROJECT HUB</strong><small>Workspace pribadi · v2.2</small></div></div>
+ <div class="brand"><div class="brand-mark">✦</div><div><strong>PROJECT HUB</strong><small>Workspace pribadi · v2.4</small></div></div>
   <div class="nav-label">MENU UTAMA</div>
  <nav class="nav">
   <button class="active" data-go="home"><span class="ico">⌂</span>Beranda</button>
@@ -784,7 +784,7 @@ create policy "project_hub_anon_all" on public.project_hub
   {n:"Ukuran Teks Dasar",o:[["Kecil / Padat (13px)","Ukuran font dasar 13px (padat, cocok untuk tabel data besar)"],["Normal / Standar (14px)","Ukuran font dasar 14px (seimbang untuk desktop dan mobile)"],["Nyaman / Besar (15px-16px)","Ukuran font dasar 15px-16px (mudah dibaca di layar HP)"]]}
  ]},
  {id:"login",i:"🔐",t:"Login",q:"Bagaimana menu login dirancang?",groups:[
-  {n:"Model login",o:[["Satu pintu","Satu halaman login untuk semua pengguna; role dikenali otomatis dari akun dan diarahkan ke dashboard masing-masing",1],["Dua pintu terpisah","Dua halaman login terpisah: Admin/Manajemen dan Anggota/Karyawan, dengan tampilan dan aturan keamanan berbeda"],["Satu halaman, tab pilihan","Satu halaman login dengan tab pilihan Pengurus | Anggota"]]},
+  {n:"Model login",o:[["Satu pintu","Satu halaman login untuk semua pengguna; role dikenali otomatis dari akun dan diarahkan ke dashboard masing-masing",1],["Dua pintu terpisah","Dua halaman login terpisah: Admin/Manajemen dan Anggota/Karyawan, dengan tampilan dan aturan keamanan berbeda"],["Satu halaman, tab pilihan (diatur admin)","Satu halaman login dengan tab pilihan yang tidak dipatok; admin dapat menambah, mengubah nama, mengurutkan, menyembunyikan, dan menghapus tab di menu Pengaturan, serta menentukan role tiap tab. Tab hanya pilihan tampilan; hak akses tetap diperiksa dari role akun"]]},
   {n:"Metode kredensial",m:1,o:[["Username + password","Login dengan username dan password"],["NIK/NIP + password","Anggota login dengan NIK/NIP dan password"],["Email + password","Login dengan email dan password"],["OTP WhatsApp/email","Verifikasi OTP lewat WhatsApp atau email",1],["PIN 6 digit (anggota)","Anggota dapat login dengan PIN 6 digit"],["2FA wajib untuk admin","Autentikasi dua faktor wajib untuk admin dan pengurus",1],["Passkey / biometrik HP","Passkey atau biometrik perangkat",1],["Login Google/SSO","Login Google atau SSO perusahaan"]]},
   {n:"Tampilan dan fitur login",m:1,o:[["Split-screen","Halaman login split-screen: ilustrasi/brand di satu sisi, form di sisi lain",1],["Kartu kaca di tengah","Kartu login glass di tengah dengan latar gradient",1],["Minimal polos","Halaman login minimal dan cepat dimuat"],["Lupa/reset password","Fitur lupa dan reset password"],["Ingat saya","Opsi ingat saya"],["Kunci akun otomatis","Akun terkunci sementara setelah gagal login berulang"],["Wajib ganti password awal","Wajib ganti password pada login pertama"]]}]},
  {id:"auth",i:"🛡️",t:"Otorisasi",q:"Bagaimana hak akses diatur?",groups:[
@@ -800,7 +800,8 @@ create policy "project_hub_anon_all" on public.project_hub
   {n:"Modul Inventaris, Gudang, dan Pengadaan",m:1,dom:"inv",o:[["Master Barang dan Aset", "Master Barang dan Aset: katalog barang/sparepart, kategori, satuan (UoM), daftar mesin/lokasi. Fungsi: data dasar item lengkap dengan kode/SKU dan batas stok minimum (reorder point)."], ["Pengadaan (Purchasing)", "Pengadaan (Purchasing): purchase request (PR), purchase order (PO), master supplier, perbandingan harga. Fungsi: alur permintaan barang dari divisi hingga pemesanan resmi ke pemasok."], ["Gudang (Warehouse)", "Gudang (Warehouse): barang masuk (goods receipt), barang keluar, mutasi antar gudang, stock opname. Fungsi: mencatat arus keluar-masuk barang dan penyesuaian selisih stok fisik."], ["Laporan Stok", "Laporan Stok: kartu stok, laporan pemakaian per mesin/divisi, barang fast/slow moving. Fungsi: memantau riwayat pergerakan dan efisiensi penggunaan barang atau sparepart."]]},
   {n:"Modul Kesiswaan dan Akademik",m:1,dom:"sek",o:[["Data Pokok", "Data Pokok: profil siswa (NISN), data guru, kelas dan wali kelas, tahun ajaran. Fungsi: menyimpan biodata siswa, data orang tua, dan pembagian rombongan belajar."], ["Kehadiran dan Disiplin", "Kehadiran dan Disiplin: presensi harian, izin/sakit, catatan poin pelanggaran, konseling (BK). Fungsi: monitoring kedisiplinan siswa secara real-time oleh guru dan wali murid."], ["Akademik dan Nilai", "Akademik dan Nilai: mata pelajaran, jadwal pelajaran, input nilai (tugas/UTS/UAS), e-rapor. Fungsi: pengelolaan hasil belajar, cetak rapor, dan grafik perkembangan nilai."], ["Pembelajaran dan Ujian", "Pembelajaran dan Ujian: bank soal, latihan/ujian online, materi pelajaran, pengumpulan tugas. Fungsi: fasilitas evaluasi dan akses materi belajar mandiri bagi siswa."], ["Keuangan Sekolah (opsional)", "Keuangan Sekolah (opsional): tagihan SPP, riwayat pembayaran, beasiswa. Fungsi: administrasi biaya pendidikan."]]},
   {n:"Modul Klinik dan Kesehatan (EMR)",m:1,dom:"med",o:[["Registrasi dan Pasien", "Registrasi dan Pasien: profil pasien, antrean kunjungan, riwayat alergi/penyakit bawaan. Fungsi: identifikasi pasien dan pencatatan pendaftaran berobat."], ["Pemeriksaan Medis", "Pemeriksaan Medis: rekam medis (SOAP), diagnosa dokter/perawat, hasil cek berkala (tensi, BB). Fungsi: dokumentasi klinis yang aksesnya dibatasi ketat hanya untuk tenaga medis."], ["Farmasi dan Obat", "Farmasi dan Obat: resep obat, stok obat/alkes, riwayat pemberian obat. Fungsi: memantau pengeluaran obat dari klinik ke pasien."], ["Laporan Kesehatan", "Laporan Kesehatan: rekap kunjungan per departemen, hari absen sakit, statistik tren penyakit. Fungsi: laporan agregat (tanpa membuka diagnosa pribadi) untuk manajemen."]]},
-  {n:"Modul POS, Kasir, dan Pertokoan",m:1,dom:"pos",o:[["Kasir (Point of Sale)", "Kasir (Point of Sale): transaksi penjualan, cari produk/scan barcode, keranjang, diskon, pembayaran tunai/QRIS/kartu/transfer, cetak struk, retur dan void. Fungsi: mencatat penjualan dengan cepat dan akurat di meja kasir."], ["Produk dan Harga", "Produk dan Harga: katalog produk, SKU/barcode, kategori, varian, satuan, harga bertingkat, promo dan diskon. Fungsi: data dasar barang yang dijual."], ["Stok Toko", "Stok Toko: stok masuk/keluar otomatis dari penjualan, stok minimum, mutasi antar toko/gudang, stock opname. Fungsi: stok selalu sinkron dengan penjualan dan pembelian."], ["Pembelian dan Supplier", "Pembelian dan Supplier: master supplier, pembelian barang, hutang dagang. Fungsi: mengisi ulang stok dan memantau kewajiban ke pemasok."], ["Pelanggan dan Member", "Pelanggan dan Member: data pelanggan, poin/loyalti, riwayat belanja, piutang (kasbon). Fungsi: mengenali pelanggan dan meningkatkan pembelian ulang."], ["Shift dan Kas", "Shift dan Kas: buka/tutup kasir, kas awal dan akhir, selisih kas, rekap setoran per shift. Fungsi: mengendalikan uang tunai harian."], ["Laporan Penjualan", "Laporan Penjualan: penjualan harian/bulanan, per produk/kategori/kasir, laba rugi, produk terlaris, jam ramai. Fungsi: dasar keputusan pemilik dan manajer."]]}]},
+  {n:"Modul POS, Kasir, dan Pertokoan",m:1,dom:"pos",o:[["Kasir (Point of Sale)", "Kasir (Point of Sale): transaksi penjualan, cari produk/scan barcode, keranjang, diskon, pembayaran tunai/QRIS/kartu/transfer, cetak struk, retur dan void. Fungsi: mencatat penjualan dengan cepat dan akurat di meja kasir."], ["Produk dan Harga", "Produk dan Harga: katalog produk, SKU/barcode, kategori, varian, satuan, harga bertingkat, promo dan diskon. Fungsi: data dasar barang yang dijual."], ["Stok Toko", "Stok Toko: stok masuk/keluar otomatis dari penjualan, stok minimum, mutasi antar toko/gudang, stock opname. Fungsi: stok selalu sinkron dengan penjualan dan pembelian."], ["Pembelian dan Supplier", "Pembelian dan Supplier: master supplier, pembelian barang, hutang dagang. Fungsi: mengisi ulang stok dan memantau kewajiban ke pemasok."], ["Pelanggan dan Member", "Pelanggan dan Member: data pelanggan, poin/loyalti, riwayat belanja, piutang (kasbon). Fungsi: mengenali pelanggan dan meningkatkan pembelian ulang."], ["Shift dan Kas", "Shift dan Kas: buka/tutup kasir, kas awal dan akhir, selisih kas, rekap setoran per shift. Fungsi: mengendalikan uang tunai harian."], ["Laporan Penjualan", "Laporan Penjualan: penjualan harian/bulanan, per produk/kategori/kasir, laba rugi, produk terlaris, jam ramai. Fungsi: dasar keputusan pemilik dan manajer."]]},
+  {n:"Tab halaman aplikasi (urutan, nama, dan tampil/sembunyi diatur admin)",m:1,ord:-1,o:[["Home","Home"],["Dashboard","Dashboard"],["Profil","Profil"],["Data Anggota","Data Anggota"],["Data Karyawan","Data Karyawan"],["Data Barang","Data Barang"],["Master Aset","Master Aset"],["Transaksi","Transaksi"],["Persetujuan","Persetujuan"],["Laporan","Laporan"],["Pengumuman","Pengumuman"],["Notifikasi","Notifikasi"],["Pengguna & Role","Pengguna & Role"],["Pengaturan","Pengaturan"],["Log Aktivitas","Log Aktivitas"]]}]},
  {id:"tech",i:"⚙️",t:"Teknologi dan Data",q:"Teknologi dan penyimpanan apa yang dipakai?",groups:[
   {n:"Stack",o:[["Node.js + Express + SQLite","Node.js + Express + SQLite (ringan, cocok server kantor)"],["Node.js + PostgreSQL","Node.js + PostgreSQL"],["Laravel + MySQL","PHP Laravel + MySQL"],["Supabase","Supabase (PostgreSQL + Auth)",1],["Next.js + PostgreSQL","Next.js + PostgreSQL",1],["Biar AI yang menyarankan","Usulkan stack terbaik beserta alasan, risiko, dan biaya, lalu minta konfirmasi"]]},
   {n:"Hosting",o:[["Server kantor (LAN)","Dihosting di server kantor, diakses lewat jaringan lokal"],["VPS + domain + HTTPS","VPS dengan domain dan HTTPS"],["Cloud terkelola","Cloud terkelola"]]},
@@ -811,8 +812,11 @@ create policy "project_hub_anon_all" on public.project_hub
  ];
  const stepData=(p,id)=>(p.plan||{})[id]||{};
  const stepDone=(p,id)=>Object.values(stepData(p,id).c||{}).some(a=>a.length)||!!stepData(p,id).note;
- function stepPrompt(p,i){const st=STEPS[i],d=stepData(p,st.id),L=[];st.groups.forEach((g,gi)=>{const sel=(d.c?.[gi]||[]).map(j=>g.o[j]);if(sel.length)L.push(g.n+":\n"+sel.map(o=>"- "+o[1]).join("\n"))});if(d.note)L.push("Catatan tambahan pemilik: "+d.note);return "TAHAP "+(i+1)+" - "+st.t+"\n"+(L.length?L.join("\n"):"Belum dipilih; usulkan 2-3 opsi terbaik beserta alasannya, lalu minta konfirmasi.")}
- function planBlock(p){return "1B. PERENCANAAN BERTAHAP (KEPUTUSAN PEMILIK PROYEK)\n"+(p.category==="Koperasi"?"Acuan produk: aplikasi koperasi karyawan seperti Kopkarin. Gunakan sebagai pola modul dan alur kerja, bukan untuk menyalin tampilan, kode, atau merek.\n":"")+(p.category==="Kesehatan"?"Catatan privasi: data medis sangat sensitif. Akses rekam medis hanya untuk tenaga medis, dan laporan untuk manajemen hanya agregat tanpa membuka diagnosa pribadi.\n":"")+(p.category==="Pendidikan"?"Catatan privasi: data siswa dan nilai hanya dapat dilihat guru terkait, wali kelas, siswa, serta orang tua/wali yang bersangkutan.\n":"")+"Keputusan berikut mengikat. Jika ada tahap yang belum dipilih, usulkan opsi dan minta konfirmasi sebelum membangun.\n\n"+STEPS.map((_,i)=>stepPrompt(p,i)).join("\n\n")}
+ function tabNames(p){const a=String(p.plan?.login?.tabs||'').split(',').map(x=>x.trim()).filter(Boolean);return a.length?a:['Pengurus','Anggota']}
+ function safeTxt(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+ function pageTabs(p){const d=p.plan?.mod||{},g=STEPS[3].groups,k=g.length-1;return [...new Set([...(d.c?.[k]||[]).map(j=>g[k].o[j]?.[0]),...String(d.tabs||'').split(',').map(x=>x.trim())].filter(Boolean))]}
+ function stepPrompt(p,i){const st=STEPS[i],d=stepData(p,st.id),L=[];st.groups.forEach((g,gi)=>{const sel=(d.c?.[gi]||[]).map(j=>g.o[j]);if(sel.length)L.push(g.n+":\n"+sel.map(o=>"- "+o[1]).join("\n"))});if(st.id==="login"&&(d.c?.[0]||[]).includes(2))L.push("Tab login awal (bisa diubah admin): "+tabNames(p).join(", "));if(st.id==="mod"&&pageTabs(p).length)L.push("Daftar tab halaman awal, sesuai urutan:\n"+pageTabs(p).map((t,k)=>(k+1)+". "+t).join("\n")+"\nAdmin harus bisa menambah, mengganti nama, mengurutkan, menyembunyikan, dan menghapus tab, serta mengatur role yang boleh melihat tiap tab.");if(d.note)L.push("Catatan tambahan pemilik: "+d.note);return "TAHAP "+(i+1)+" - "+st.t+"\n"+(L.length?L.join("\n"):"Belum dipilih; usulkan 2-3 opsi terbaik beserta alasannya, lalu minta konfirmasi.")}
+ function planBlock(p){return "Perencanaan bertahap:\n"+(p.category==="Koperasi"?"Acuan produk: aplikasi koperasi karyawan seperti Kopkarin. Gunakan sebagai pola modul dan alur kerja, bukan untuk menyalin tampilan, kode, atau merek.\n":"")+(p.category==="Kesehatan"?"Catatan privasi: data medis sangat sensitif. Akses rekam medis hanya untuk tenaga medis, dan laporan untuk manajemen hanya agregat tanpa membuka diagnosa pribadi.\n":"")+(p.category==="Pendidikan"?"Catatan privasi: data siswa dan nilai hanya dapat dilihat guru terkait, wali kelas, siswa, serta orang tua/wali yang bersangkutan.\n":"")+"Keputusan berikut mengikat. Jika ada tahap yang belum dipilih, usulkan opsi dan minta konfirmasi sebelum membangun.\n\n"+STEPS.map((_,i)=>stepPrompt(p,i)).join("\n\n")}
  const SPV=[{bg:'linear-gradient(135deg,#ffd6e7,#c9f0ff)',cd:'linear-gradient(145deg,#fff,#ffe3ee)',sh:'6px 8px 16px rgba(214,126,160,.35)',bd:'0',r:'22px',ink:'#4a2a45'},{bg:'linear-gradient(135deg,#ff7ac6,#8a6bff,#4facfe)',cd:'rgba(255,255,255,.24)',sh:'0 6px 20px rgba(20,10,70,.3)',bd:'1px solid rgba(255,255,255,.5)',r:'16px',ink:'#fff',dk:1},{bg:'#eceff6',cd:'#fff',sh:'0 2px 10px rgba(30,40,80,.1)',bd:'1px solid #e4e8f2',r:'18px',ink:'#1b2140'},{bg:'#fafafa',cd:'#fff',sh:'none',bd:'1px solid #e6e6e6',r:'8px',ink:'#111'},{bg:'#0a0614',cd:'rgba(20,10,40,.9)',sh:'0 0 14px rgba(0,240,255,.45)',bd:'1px solid #ff2bd6',r:'4px',ink:'#e9f6ff',f:"'Courier New',monospace",dk:1},{bg:'#e8eaff',cd:'#e8eaff',sh:'6px 6px 12px #c4c8e2,-6px -6px 12px #fff',bd:'0',r:'16px',ink:'#242b48'},{bg:'#008080',cd:'#c0c0c0',sh:'inset -1px -1px #404040,inset 1px 1px #fff,inset -2px -2px #808080',bd:'0',r:'0',ink:'#000',f:'Tahoma,sans-serif'},{bg:'#fff3c4',cd:'#fff',sh:'4px 4px 0 #111',bd:'3px solid #111',r:'6px',ink:'#111'},{bg:'#f4f1ea',cd:'#fff',sh:'none',bd:'2px solid #111',r:'0',ink:'#111',f:'Helvetica,Arial,sans-serif'},{bg:'linear-gradient(135deg,#e6d6b0,#cdb98e)',cd:'linear-gradient(#fbf6e9,#e9dfc6)',sh:'0 6px 12px rgba(60,40,10,.35),inset 0 1px 0 #fff',bd:'1px solid #b89f6a',r:'12px',ink:'#3b2a17'},{bg:'#cfe3f5',cd:'linear-gradient(145deg,#4aa3ff,#2f6fe0)',sh:'6px 8px 14px rgba(47,111,224,.4)',bd:'0',r:'20px',ink:'#fff',pi:'#1d2f55',dk:1},{bg:'#F2E6D6',cd:'#0F3D3A',sh:'0 4px 10px rgba(15,61,58,.3)',bd:'0',r:'18px',ink:'#F2E6D6',pi:'#0F3D3A',dk:1},{bg:'linear-gradient(135deg,#d9c8ff,#9ff0e0,#b7c7ff)',cd:'rgba(255,255,255,.55)',sh:'0 6px 22px rgba(124,92,240,.35)',bd:'1px solid rgba(255,255,255,.85)',r:'18px',ink:'#26214a'},{bg:'linear-gradient(160deg,#173a96,#0d1f5c)',cd:'linear-gradient(145deg,#f4f5ff,#e1e5fa)',sh:'6px 8px 16px rgba(4,12,50,.45)',bd:'0',r:'16px',ink:'#14214f',pi:'#fff'},{bg:'linear-gradient(135deg,#f7b8ec,#cdb9ff,#9fc4ff)',cd:'rgba(255,255,255,.6)',sh:'0 8px 22px rgba(140,110,230,.3)',bd:'1px solid rgba(255,255,255,.85)',r:'22px',ink:'#2c2457'}];
  const PPV=[['linear-gradient(135deg,#927df5,#4d75dc)','#5d52d5'],['linear-gradient(135deg,#34d3b3,#0b7a8f)','#0f8f80'],['linear-gradient(135deg,#4f8cff,#1d4ed8)','#1d4ed8'],['linear-gradient(135deg,#ffb066,#e5533d)','#d9522b'],['linear-gradient(135deg,#666,#222)','#222'],['linear-gradient(135deg,#4aa3ff,#2f6fe0)','#2f6fe0'],['linear-gradient(135deg,#1c6b64,#0F3D3A)','#0F3D3A'],['linear-gradient(135deg,#8d6bff,#2fd9c4)','#6a49e8'],['linear-gradient(135deg,#ff5a66,#e8283a)','#e8283a'],['linear-gradient(135deg,#b59cff,#f58fd8,#7fb4ff)','#7a5cf0']];
  const pick=(p,i,gi)=>{const st=STEPS[i];return((stepData(p,st.id).c||{})[gi]||[]).map(j=>st.groups[gi].o[j]).filter(Boolean)};
@@ -830,7 +834,7 @@ create policy "project_hub_anon_all" on public.project_hub
   const ex=(cr.includes(3)?'<div class="pv-in">Kode OTP</div>':'')+(cr.includes(4)?'<div class="pv-in">PIN 6 digit</div>':'')+(cr.includes(5)?'<small style="opacity:.75">🛡 2FA wajib untuk admin</small>':'')+(cr.includes(6)?btnx(s,q,'🔑 Masuk dengan Passkey','opacity:.85'):'')+(cr.includes(7)?btnx(s,q,'G Lanjut dengan Google','opacity:.85'):'');
   const lk=(ds.includes(3)?'<small>Lupa password?</small>':'')+(ds.includes(4)?'<small>☐ Ingat saya</small>':'')+(ds.includes(5)?'<small>🔒 Terkunci sementara setelah gagal berulang</small>':'')+(ds.includes(6)?'<small>↻ Ganti password di login pertama</small>':'');
   const form=t=>mc(s,'display:flex;flex-direction:column;gap:7px;flex:1;min-width:130px')+(t?'<b style="font-size:12px">'+t+'</b>':'')+'<div class="pv-in">'+idl+'</div><div class="pv-in">Password</div>'+ex+btnx(s,q,'Masuk')+lk+'</div>';
-  const body=mdl===1?'<div style="display:flex;gap:8px;flex-wrap:wrap">'+form('Admin / Manajemen')+form('Anggota / Karyawan')+'</div>':mdl===2?'<div style="display:flex;gap:6px;margin-bottom:6px"><span class="pv-ok">Pengurus</span><span style="opacity:.6">Anggota</span></div>'+form():form();
+  const body=mdl===1?'<div style="display:flex;gap:8px;flex-wrap:wrap">'+form('Admin / Manajemen')+form('Anggota / Karyawan')+'</div>':mdl===2?'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">'+tabNames(p).map((t,k)=>k?'<span style="opacity:.6">'+safeTxt(t)+'</span>':'<span class="pv-ok">'+safeTxt(t)+'</span>').join('')+'</div>'+form()+'<label style="display:block;font-size:12px;margin-top:8px">Nama tab awal (pisahkan dengan koma)<input id="wzTabNames" style="width:100%" value="'+safeTxt(tabNames(p).join(', '))+'"></label>':form();
   const brand='<div style="background:'+q[0]+';color:#fff;border-radius:'+s.r+';padding:16px;display:flex;align-items:center;justify-content:center;font-weight:800">✦ BRAND</div>';
   const lay=ds.includes(0)?'<div style="display:grid;grid-template-columns:1fr 1.3fr;gap:10px">'+brand+'<div>'+body+'</div></div>':body;
   return'<div class="pv-ui" style="background:'+(ds.includes(1)?q[0]:s.bg)+';color:'+(s.pi||s.ink)+';font-family:'+(s.f||'inherit')+'">'+lay+'</div>'}
@@ -844,7 +848,7 @@ create policy "project_hub_anon_all" on public.project_hub
   return'<div class="pv-flow">'+b('📱 Pengguna','HP / komputer')+ar+b('🌐 Frontend','web responsif')+ar+b('⚙️ Server / API',st)+ar+b('🗄️ Database',dt.length?dt.join(', '):'-')+'</div><p class="fw-hint">Hosting: '+esc(ho)+'</p>'}
  function pvSec(p){const L=gi=>pick(p,5,gi).map(o=>o[0]),ck=a=>a.length?a.map(x=>'<span class="pv-ok">✓ '+esc(x)+'</span>').join(''):'<small style="opacity:.6">belum dipilih</small>',bx=t=>'<div class="pv-box">'+t+'</div>';
   return'<b style="font-size:11px">Keamanan</b><div>'+ck(L(0))+'</div><b style="font-size:11px">Pengujian dan rilis</b><div>'+ck(L(1))+'</div><div class="pv-flow" style="margin-top:10px">'+bx('🛠 Dev')+'<span>→</span>'+bx('🧪 Uji internal')+'<span>→</span>'+bx('👥 UAT')+'<span>→</span>'+bx('🚀 Go-live')+'</div>'}
- const stepPreview=(p,i)=>[pvUI,pvLogin,pvAuth,pvMenu,pvTech,pvSec][i](p);
+ const stepPreview=(p,i)=>[pvUI,pvLogin,pvAuth,pvMenu,pvTech,pvSec][i](p)+(i===3?'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+pageTabs(p).map(t=>'<span class="pv-ok">'+safeTxt(t)+'</span>').join('')+'</div><label style="display:block;font-size:12px;margin-top:8px">Tab tambahan (pisahkan dengan koma)<input id="wzPageTabs" style="width:100%" value="'+safeTxt(p.plan?.mod?.tabs||'')+'"></label>':'');
  let wzP=null,wzI=0,wzAll=false;
  function openWz(id,i=0){if(document.body.dataset.role==='viewer'&&i<STEPS.length)return;wzP=projects.find(x=>x.id===id);if(!wzP)return;wzP.plan=wzP.plan||{};wzI=i;wzAll=false;$('wzTitle').textContent='Perencanaan: '+wzP.name;$('wzBackdrop').classList.add('show');renderWz()}
  function closeWz(){$('wzBackdrop').classList.remove('show');wzP=null;render()}
@@ -859,6 +863,8 @@ create policy "project_hub_anon_all" on public.project_hub
   $('wzAutoBar').style.display=isP?'none':'block';$('wzNext').style.display=$('wzCopy').style.display=isP?'none':'';
   $('wzPrev').style.visibility=wzI?'visible':'hidden';$('wzNext').textContent=wzI===STEPS.length-1?'Lihat Prompt ✦':'Berikutnya →'}
  new MutationObserver(()=>$('wzTabs').querySelector('.active')?.scrollIntoView({block:'nearest',inline:'center'})).observe($('wzTabs'),{childList:true});
+ $('wzBody').addEventListener('change',e=>{if(e.target.id!=='wzTabNames'||!wzP)return;(wzP.plan.login=wzP.plan.login||{c:{},note:''}).tabs=e.target.value;save();renderWz()});
+ $('wzBody').addEventListener('change',e=>{if(e.target.id!=='wzPageTabs'||!wzP)return;(wzP.plan.mod=wzP.plan.mod||{c:{},note:''}).tabs=e.target.value;save();renderWz()});
  $('wzTabs').onclick=e=>{const t=e.target.closest('[data-i]');if(t){wzI=+t.dataset.i;renderWz()}};
  $('wzBody').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c||!wzP)return;const st=STEPS[wzI],gi=+c.dataset.g,oi=+c.dataset.o,d=wzP.plan[st.id]=wzP.plan[st.id]||{c:{},note:''};d.c=d.c||{};let a=d.c[gi]||[];a=a.includes(oi)?a.filter(x=>x!==oi):(st.groups[gi].m?[...a,oi]:[oi]);d.c[gi]=a;save();renderWz()});
  $('wzBody').addEventListener('change',e=>{if(e.target.id!=='wzNote'||!wzP)return;const st=STEPS[wzI],d=wzP.plan[st.id]=wzP.plan[st.id]||{c:{},note:''};d.note=e.target.value.trim();save();renderWz()});
@@ -906,7 +912,10 @@ Dibuat dari PROJECT HUB: ${date}
 PERAN
 Bertindak sebagai Product Manager, Business Analyst, UI/UX Designer, Software Architect, Senior Full-Stack Developer, Database Engineer, QA Engineer, dan Security Engineer.
 
-1. KONTEKS PROYEK
+CARA MEMBACA PROMPT INI
+Prompt ini berlaku untuk asisten AI apa pun, termasuk Claude dan ChatGPT. Ikuti bagian sesuai urutan nomor. Keputusan pemilik proyek mengikat. Jangan mengandalkan percakapan sebelumnya.
+
+## 1. KONTEKS PROYEK
 Nama: ${p.name}
 Kategori: ${p.category}
 Status: ${p.status}
@@ -925,9 +934,10 @@ ${p.notes||'Belum ada catatan'}
 Daftar pekerjaan:
 ${tasks}
 
+## 2. KEPUTUSAN PEMILIK PROYEK
 ${planBlock(p)}
 
-2. ATURAN ANALISIS
+## 3. ATURAN ANALISIS
 - Pertahankan seluruh kebutuhan dan keputusan yang telah diberikan.
 - Jangan menghilangkan fitur, istilah, aturan bisnis, atau alur yang disebutkan.
 - Bedakan fakta, asumsi, rekomendasi, dan hal yang belum diketahui.
@@ -936,53 +946,69 @@ ${planBlock(p)}
 - Tunjukkan konflik antar kebutuhan dan dampaknya.
 - Jangan mulai coding sebelum blueprint disepakati.
 
-3. BLUEPRINT KEBUTUHAN
+## 4. BLUEPRINT KEBUTUHAN
 Dokumentasikan latar belakang, masalah, tujuan, ruang lingkup, pengguna, use case, user journey, kebutuhan fungsional dan nonfungsional, modul, menu, sub-menu, alur kerja, validasi, notifikasi, laporan, dan kriteria keberhasilan.
 Untuk setiap fitur jelaskan: tujuan, aktor, input, proses, output, validasi, kondisi gagal, dan hak akses.
 Susun prioritas MVP, fase berikutnya, dan hal di luar ruang lingkup.
 
-4. ROLE DAN OTORISASI
+## 5. ROLE DAN OTORISASI
 Buat matriks hak akses per role: lihat, tambah, ubah, hapus, setujui, ekspor, konfigurasi, dan akses data.
 Pastikan otorisasi diperiksa di backend/API, bukan hanya menyembunyikan tombol pada frontend.
 Jelaskan alur persetujuan, delegasi, penolakan, revisi, dan pengecualian.
 
-5. UI/UX DAN RESPONSIVITAS
-Rancang dashboard per role, navigasi, login, tabel, formulir, detail, modal, pencarian, filter, grafik, laporan, notifikasi, dan halaman pengaturan.
-Tentukan design system: warna, tipografi, ikon, spacing, radius, komponen, status, animasi, dan interaksi.
-Pastikan tampilan nyaman pada desktop, tablet, dan Android; tidak tumpang tindih, terpotong, atau sulit disentuh.
-Sertakan loading, empty state, success, error, konfirmasi, dan validasi.
+## 6. DATABASE
+Buat ERD Mermaid, tabel, kolom, tipe data, primary key, foreign key, unique, nullable, default, index, relasi, data dictionary, contoh seed, audit trail, strategi migrasi, backup, restore, dan retensi.
+Pastikan integritas data dan pembatasan akses diterapkan di database/server.
+Rancang database SEBELUM antarmuka, sesuai modul dan daftar tab yang dipilih.
+Tabel dasar minimal: users, roles, permissions, role_permissions, login_tabs, page_tabs, page_tab_roles, settings, audit_logs, notifications, attachments.
+Tambahkan tabel master dan transaksi untuk setiap tab data; buat tabel pemetaan "tab -> tabel -> field -> role".
+Tiap tabel: id, created_at, updated_at, created_by; data penting memakai status/nonaktif, bukan hapus permanen.
+Gunakan foreign key, unique (misalnya NIK/NIP dan kode barang), index untuk pencarian, dan transaksi database untuk proses lebih dari satu tabel.
+Sertakan skrip SQL siap jalan, migrasi, seed awal, impor data lama, serta backup dan restore.
 
-6. ARSITEKTUR TEKNIS
+## 7. ARSITEKTUR TEKNIS
 Rekomendasikan frontend, backend/API, database, autentikasi, penyimpanan file, hosting/server, integrasi, logging, backup, dan monitoring.
 Pertahankan teknologi pilihan jika layak; jika mengusulkan perubahan jelaskan alasan, risiko, biaya, dan migrasi.
 Sertakan diagram arsitektur Mermaid, struktur folder, aliran data, konfigurasi environment, serta kontrak API lengkap (endpoint, method, request, response, validasi, error).
 Jangan menaruh secret key, password, atau token di frontend/source publik.
 
-7. DATABASE
-Buat ERD Mermaid, tabel, kolom, tipe data, primary key, foreign key, unique, nullable, default, index, relasi, data dictionary, contoh seed, audit trail, strategi migrasi, backup, restore, dan retensi.
-Pastikan integritas data dan pembatasan akses diterapkan di database/server.
-
-8. KEAMANAN
+## 8. KEAMANAN
 Rancang hashing password, autentikasi, session/token, logout, rate limiting, pemulihan akun, otorisasi server-side, validasi input, sanitasi output, perlindungan XSS, CSRF, SQL injection, IDOR, upload file berbahaya, path traversal, CORS, HTTPS, secrets management, dan audit log.
 Batasi ukuran/jenis file dan verifikasi kontennya. Jelaskan risiko tersisa dan mitigasinya.
 
-9. STANDAR IMPLEMENTASI
+## 9. UI/UX DAN RESPONSIVITAS
+Rancang dashboard per role, navigasi, login, tabel, formulir, detail, modal, pencarian, filter, grafik, laporan, notifikasi, dan halaman pengaturan.
+Tentukan design system: warna, tipografi, ikon, spacing, radius, komponen, status, animasi, dan interaksi.
+Pastikan tampilan nyaman pada desktop, tablet, dan Android; tidak tumpang tindih, terpotong, atau sulit disentuh.
+Sertakan loading, empty state, success, error, konfirmasi, dan validasi.
+
+## 10. STANDAR IMPLEMENTASI
 Bangun aplikasi fungsional, bukan mockup.
 Semua tombol, menu, CRUD, pencarian, filter, impor/ekspor, upload/download, notifikasi, dan laporan harus benar-benar bekerja.
 Jangan gunakan data statis sebagai pengganti database produksi.
 Sertakan penanganan error, konfirmasi penghapusan, pencegahan duplikasi, komentar bagian penting, dan kode yang mudah dipelihara.
 Jangan mengklaim fitur selesai sebelum diimplementasikan dan diuji.
 
-10. PENGUJIAN
+## 11. PENGUJIAN
 Buat test plan dan tabel test case berisi ID, skenario, langkah, hasil yang diharapkan, prioritas, dan status.
 Uji alur normal, input tidak valid, data duplikat, data besar, semua role, akses tanpa izin, CRUD, laporan, impor/ekspor, upload/download, jaringan putus, refresh, session habis, restart server, backup/restore, keamanan, performa, serta browser desktop dan Android.
 Definisikan acceptance criteria yang terukur.
 
-11. DEPLOYMENT DAN PEMELIHARAAN
+## 12. DEPLOYMENT DAN PEMELIHARAAN
 Berikan panduan dari nol: prasyarat hardware/software, instalasi, konfigurasi, database, akun awal, deployment, IP/domain, HTTPS, firewall, akses HP, backup otomatis, monitoring, log, update tanpa kehilangan data, rollback, dan checklist go-live.
 Sertakan struktur folder dan daftar file yang harus dibuat.
 
-12. FORMAT OUTPUT
+## 13. METODE KERJA
+Tahap 1: analisis dan blueprint.
+Tahap 2: arsitektur, database, dan keamanan.
+Tahap 3: UI/UX dan kerangka aplikasi.
+Tahap 4: implementasi per modul.
+Tahap 5: integrasi, pengujian, dan perbaikan.
+Tahap 6: deployment, dokumentasi, dan serah terima.
+Pada setiap tahap, jelaskan file yang dibuat/diubah, keputusan teknis, cara menjalankan, hasil pengujian, dan pekerjaan tersisa.
+Jika keluaran terlalu besar, pecah menjadi beberapa tahap tanpa merusak konsistensi.
+
+## 14. FORMAT OUTPUT
 Berikan hasil berurutan:
 A. Ringkasan kebutuhan.
 B. Pertanyaan klarifikasi.
@@ -1000,18 +1026,8 @@ M. Deployment, backup, dan pemeliharaan.
 N. Daftar file/source code.
 O. Checklist kesiapan produksi.
 
-13. METODE KERJA
-Tahap 1: analisis dan blueprint.
-Tahap 2: arsitektur, database, dan keamanan.
-Tahap 3: UI/UX dan kerangka aplikasi.
-Tahap 4: implementasi per modul.
-Tahap 5: integrasi, pengujian, dan perbaikan.
-Tahap 6: deployment, dokumentasi, dan serah terima.
-Pada setiap tahap, jelaskan file yang dibuat/diubah, keputusan teknis, cara menjalankan, hasil pengujian, dan pekerjaan tersisa.
-Jika keluaran terlalu besar, pecah menjadi beberapa tahap tanpa merusak konsistensi.
-
-MULAI
-Mulai dari Tahap 1. Tampilkan pemahaman kebutuhan, daftar informasi yang belum ada, potensi konflik, dan pertanyaan klarifikasi. Jangan langsung membuat kode sebelum spesifikasi disepakati. Setelah disepakati, keluaran pertama adalah kerangka web app sesuai keputusan di bagian 1B, lalu lanjutkan modul demi modul.`;
+## MULAI
+Mulai dari Tahap 1. Tampilkan pemahaman kebutuhan, daftar informasi yang belum ada, potensi konflik, dan pertanyaan klarifikasi. Jangan langsung membuat kode sebelum spesifikasi disepakati. Setelah disepakati, keluaran pertama adalah kerangka web app sesuai keputusan di bagian KEPUTUSAN PEMILIK PROYEK, lalu lanjutkan modul demi modul.`;
  }
  function openPrompt(id){openWz(id,STEPS.length)}
 
