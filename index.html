@@ -231,7 +231,7 @@ html[data-palette="aurora"]{--pri:linear-gradient(135deg,#b59cff,#f58fd8 55%,#7f
 .quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}.qk{padding:16px;border-radius:18px;background:var(--btn-bg);box-shadow:var(--btn-sh);text-align:left;color:var(--ink)}.qk b{display:block;font-size:14px;margin-bottom:3px}.qk small{color:var(--muted);font-size:11px}
 .hr{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--in-bg);box-shadow:var(--in-sh);margin-bottom:8px;cursor:pointer;color:var(--ink)}.hr b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hr small{color:var(--muted);font-size:11px}.hr .bar{flex:0 0 38%;height:8px;border-radius:4px;background:rgba(128,128,128,.22);overflow:hidden}.hr .bar i{display:block;height:100%;background:var(--pri)}.hr span{font-size:12px;font-weight:700;min-width:34px;text-align:right}
 
-/* v2.1: menu sidebar, login & tahapan gaya halaman anggota */
+/* v2.2: menu sidebar, login & tahapan gaya halaman anggota */
 @media screen{
 .login:not(.hide){display:flex!important;flex-direction:column;overflow:auto}
 .login-art,.login-art.has-anime{flex:none;justify-content:center!important;align-items:center;text-align:center;padding:22px 16px 64px!important;min-height:190px;border-radius:0 0 28px 28px}
@@ -257,7 +257,7 @@ html[data-palette="aurora"]{--pri:linear-gradient(135deg,#b59cff,#f58fd8 55%,#7f
    <div class="login-logo" id="loginLogo">✦</div>
    <div>
     <h1 id="loginAppName">PROJECT HUB</h1>
-    <div class="login-author" id="loginAuthor"></div><small>Versi 2.1</small>
+    <div class="login-author" id="loginAuthor"></div><small>Versi 2.2</small>
    </div>
   </div>
   <p id="loginTagline">Ubah ide menjadi web app yang siap diuji coba, dari perencanaan sampai checklist.</p>
@@ -280,7 +280,7 @@ html[data-palette="aurora"]{--pri:linear-gradient(135deg,#b59cff,#f58fd8 55%,#7f
 </div>
 <div class="app">
 <aside class="sidebar" id="sidebar">
- <div class="brand"><div class="brand-mark">✦</div><div><strong>PROJECT HUB</strong><small>Workspace pribadi · v2.1</small></div></div>
+ <div class="brand"><div class="brand-mark">✦</div><div><strong>PROJECT HUB</strong><small>Workspace pribadi · v2.2</small></div></div>
   <div class="nav-label">MENU UTAMA</div>
  <nav class="nav">
   <button class="active" data-go="home"><span class="ico">⌂</span>Beranda</button>
@@ -290,6 +290,7 @@ html[data-palette="aurora"]{--pri:linear-gradient(135deg,#b59cff,#f58fd8 55%,#7f
  <div class="nav-label">SISTEM</div>
  <nav class="nav">
   <button id="settingsBtn" data-go="settings"><span class="ico">⚙</span>Pengaturan</button>
+  <button type="button" id="refreshBtn" onclick="if(document.getElementById('storeWarn').style.display==='none'||confirm('Data belum tersimpan permanen dan akan hilang. Tetap refresh?'))location.reload()"><span class="ico">⟳</span>Refresh</button>
   <button id="logoutBtn"><span class="ico">⎋</span>Keluar</button>
  </nav>
  <div class="side-bottom"><div class="side-note"><b>✦ Urutan kerja</b>Proyek Baru → Perencanaan → Prompt AI → Checklist.</div></div>
