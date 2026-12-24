@@ -230,6 +230,23 @@ html[data-palette="aurora"]{--pri:linear-gradient(135deg,#b59cff,#f58fd8 55%,#7f
 .page .modal-head{display:none}
 .quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}.qk{padding:16px;border-radius:18px;background:var(--btn-bg);box-shadow:var(--btn-sh);text-align:left;color:var(--ink)}.qk b{display:block;font-size:14px;margin-bottom:3px}.qk small{color:var(--muted);font-size:11px}
 .hr{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--in-bg);box-shadow:var(--in-sh);margin-bottom:8px;cursor:pointer;color:var(--ink)}.hr b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hr small{color:var(--muted);font-size:11px}.hr .bar{flex:0 0 38%;height:8px;border-radius:4px;background:rgba(128,128,128,.22);overflow:hidden}.hr .bar i{display:block;height:100%;background:var(--pri)}.hr span{font-size:12px;font-weight:700;min-width:34px;text-align:right}
+
+/* v2.1: menu sidebar, login & tahapan gaya halaman anggota */
+@media screen{
+.login:not(.hide){display:flex!important;flex-direction:column;overflow:auto}
+.login-art,.login-art.has-anime{flex:none;justify-content:center!important;align-items:center;text-align:center;padding:22px 16px 64px!important;min-height:190px;border-radius:0 0 28px 28px}
+.login-art ul{display:flex!important;flex-wrap:wrap;justify-content:center;gap:6px;list-style:none;padding:0;margin:8px 0 0}
+.login-art li{padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.18);font-size:12px;margin:0}
+.login-logo-wrap{flex-direction:column;gap:8px}
+.login-form{flex:none;width:min(440px,calc(100% - 28px));margin:-42px auto 24px;position:relative;z-index:3;padding:22px!important;border-radius:24px;background:var(--bg);box-shadow:0 14px 40px #1b294433}
+.login-form form{width:100%}
+#wzBackdrop{padding:0!important;align-items:stretch!important}
+#wzBackdrop .modal{width:100%!important;max-height:100vh!important;max-height:100dvh!important;border-radius:0!important;padding:0 max(14px,calc((100% - 860px)/2)) 20px!important}
+#wzBackdrop .modal-head{position:sticky;top:0;z-index:6;background:var(--bg);padding:12px 0 6px;margin:0}
+#wzBackdrop .modal-head .section-sub{display:none}
+#wzTabs{position:sticky;top:60px;z-index:6;background:var(--bg);margin-bottom:8px}
+#wzBody .pv-sticky{position:static!important}
+}
 </style>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("projectHubTheme")||"neo";document.documentElement.dataset.palette=localStorage.getItem("projectHubPalette")||"auto";var f=localStorage.getItem("projectHubFont"),fs=localStorage.getItem("projectHubFontSize");if(f)document.documentElement.style.setProperty("--app-font",f);if(fs)document.documentElement.style.setProperty("--app-fs",fs+"px");}catch(e){document.documentElement.dataset.theme="neo";document.documentElement.dataset.palette="auto"}</script>
 </head>
@@ -240,7 +257,7 @@ html[data-palette="aurora"]{--pri:linear-gradient(135deg,#b59cff,#f58fd8 55%,#7f
    <div class="login-logo" id="loginLogo">✦</div>
    <div>
     <h1 id="loginAppName">PROJECT HUB</h1>
-    <div class="login-author" id="loginAuthor"></div>
+    <div class="login-author" id="loginAuthor"></div><small>Versi 2.1</small>
    </div>
   </div>
   <p id="loginTagline">Ubah ide menjadi web app yang siap diuji coba, dari perencanaan sampai checklist.</p>
@@ -263,7 +280,7 @@ html[data-palette="aurora"]{--pri:linear-gradient(135deg,#b59cff,#f58fd8 55%,#7f
 </div>
 <div class="app">
 <aside class="sidebar" id="sidebar">
- <div class="brand"><div class="brand-mark">✦</div><div><strong>PROJECT HUB</strong><small>Workspace pribadi</small></div></div>
+ <div class="brand"><div class="brand-mark">✦</div><div><strong>PROJECT HUB</strong><small>Workspace pribadi · v2.1</small></div></div>
   <div class="nav-label">MENU UTAMA</div>
  <nav class="nav">
   <button class="active" data-go="home"><span class="ico">⌂</span>Beranda</button>
@@ -280,7 +297,7 @@ html[data-palette="aurora"]{--pri:linear-gradient(135deg,#b59cff,#f58fd8 55%,#7f
 <main class="main">
  <header class="topbar">
   <div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div><div class="eyebrow">PERSONAL WORKSPACE / 2026</div><h1 class="page-title">Pusat Kendali Proyek</h1></div></div>
-  <div class="top-actions"><span class="server-state" title="Status koneksi server"><i class="server-dot" id="serverDot"></i><span id="serverLabel">Menghubungkan server...</span></span><button class="primary" id="addBtn">＋ Proyek Baru</button></div>
+  <div class="top-actions"><button type="button" class="secondary" id="logoutTop" onclick="document.getElementById('logoutBtn').click()">⎋ Keluar</button><span class="server-state" title="Status koneksi server"><i class="server-dot" id="serverDot"></i><span id="serverLabel">Menghubungkan server...</span></span><button class="primary" id="addBtn">＋ Proyek Baru</button></div>
  </header>
  <div id="storeWarn" class="prompt-tip" style="display:none;margin-bottom:14px"><b>Penyimpanan browser diblokir untuk file ini.</b> Data hanya tersimpan sementara selama halaman terbuka. Sebelum menutup, buka Pengaturan lalu klik Backup Data. Atau buka file ini lewat Chrome atau server.</div> <div class="page on" id="pg-home">
  <p class="flow">Alur kerja: Proyek Baru → Perencanaan → Prompt → Checklist sampai siap uji coba.</p>
@@ -840,6 +857,7 @@ create policy "project_hub_anon_all" on public.project_hub
   }
   $('wzAutoBar').style.display=isP?'none':'block';$('wzNext').style.display=$('wzCopy').style.display=isP?'none':'';
   $('wzPrev').style.visibility=wzI?'visible':'hidden';$('wzNext').textContent=wzI===STEPS.length-1?'Lihat Prompt ✦':'Berikutnya →'}
+ new MutationObserver(()=>$('wzTabs').querySelector('.active')?.scrollIntoView({block:'nearest',inline:'center'})).observe($('wzTabs'),{childList:true});
  $('wzTabs').onclick=e=>{const t=e.target.closest('[data-i]');if(t){wzI=+t.dataset.i;renderWz()}};
  $('wzBody').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c||!wzP)return;const st=STEPS[wzI],gi=+c.dataset.g,oi=+c.dataset.o,d=wzP.plan[st.id]=wzP.plan[st.id]||{c:{},note:''};d.c=d.c||{};let a=d.c[gi]||[];a=a.includes(oi)?a.filter(x=>x!==oi):(st.groups[gi].m?[...a,oi]:[oi]);d.c[gi]=a;save();renderWz()});
  $('wzBody').addEventListener('change',e=>{if(e.target.id!=='wzNote'||!wzP)return;const st=STEPS[wzI],d=wzP.plan[st.id]=wzP.plan[st.id]||{c:{},note:''};d.note=e.target.value.trim();save();renderWz()});
