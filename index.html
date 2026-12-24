@@ -231,7 +231,7 @@ html[data-palette="aurora"]{--pri:linear-gradient(135deg,#b59cff,#f58fd8 55%,#7f
 .quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}.qk{padding:16px;border-radius:18px;background:var(--btn-bg);box-shadow:var(--btn-sh);text-align:left;color:var(--ink)}.qk b{display:block;font-size:14px;margin-bottom:3px}.qk small{color:var(--muted);font-size:11px}
 .hr{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--in-bg);box-shadow:var(--in-sh);margin-bottom:8px;cursor:pointer;color:var(--ink)}.hr b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hr small{color:var(--muted);font-size:11px}.hr .bar{flex:0 0 38%;height:8px;border-radius:4px;background:rgba(128,128,128,.22);overflow:hidden}.hr .bar i{display:block;height:100%;background:var(--pri)}.hr span{font-size:12px;font-weight:700;min-width:34px;text-align:right}
 
-/* v2.4: menu sidebar, login & tahapan gaya halaman anggota */
+/* v2.5: menu sidebar, login & tahapan gaya halaman anggota */
 @media screen{
 .login:not(.hide){display:flex!important;flex-direction:column;overflow:auto}
 .login-art,.login-art.has-anime{flex:none;justify-content:center!important;align-items:center;text-align:center;padding:22px 16px 64px!important;min-height:190px;border-radius:0 0 28px 28px}
@@ -257,7 +257,7 @@ html[data-palette="aurora"]{--pri:linear-gradient(135deg,#b59cff,#f58fd8 55%,#7f
    <div class="login-logo" id="loginLogo">✦</div>
    <div>
     <h1 id="loginAppName">PROJECT HUB</h1>
-    <div class="login-author" id="loginAuthor"></div><small>Versi 2.4</small>
+    <div class="login-author" id="loginAuthor"></div><small>Versi 2.5</small>
    </div>
   </div>
   <p id="loginTagline">Ubah ide menjadi web app yang siap diuji coba, dari perencanaan sampai checklist.</p>
@@ -280,7 +280,7 @@ html[data-palette="aurora"]{--pri:linear-gradient(135deg,#b59cff,#f58fd8 55%,#7f
 </div>
 <div class="app">
 <aside class="sidebar" id="sidebar">
- <div class="brand"><div class="brand-mark">✦</div><div><strong>PROJECT HUB</strong><small>Workspace pribadi · v2.4</small></div></div>
+ <div class="brand"><div class="brand-mark">✦</div><div><strong>PROJECT HUB</strong><small>Workspace pribadi · v2.5</small></div></div>
   <div class="nav-label">MENU UTAMA</div>
  <nav class="nav">
   <button class="active" data-go="home"><span class="ico">⌂</span>Beranda</button>
@@ -805,7 +805,8 @@ create policy "project_hub_anon_all" on public.project_hub
  {id:"tech",i:"⚙️",t:"Teknologi dan Data",q:"Teknologi dan penyimpanan apa yang dipakai?",groups:[
   {n:"Stack",o:[["Node.js + Express + SQLite","Node.js + Express + SQLite (ringan, cocok server kantor)"],["Node.js + PostgreSQL","Node.js + PostgreSQL"],["Laravel + MySQL","PHP Laravel + MySQL"],["Supabase","Supabase (PostgreSQL + Auth)",1],["Next.js + PostgreSQL","Next.js + PostgreSQL",1],["Biar AI yang menyarankan","Usulkan stack terbaik beserta alasan, risiko, dan biaya, lalu minta konfirmasi"]]},
   {n:"Hosting",o:[["Server kantor (LAN)","Dihosting di server kantor, diakses lewat jaringan lokal"],["VPS + domain + HTTPS","VPS dengan domain dan HTTPS"],["Cloud terkelola","Cloud terkelola"]]},
-  {n:"Data",m:1,o:[["Migrasi dan seed","Migrasi database dan data seed"],["Backup otomatis harian","Backup otomatis harian dan prosedur restore"],["Soft delete + audit","Soft delete dan jejak audit"],["Impor data awal dari Excel","Impor data awal dari Excel"]]}]},
+  {n:"Data",m:1,o:[["Migrasi dan seed","Migrasi database dan data seed"],["Backup otomatis harian","Backup otomatis harian dan prosedur restore"],["Soft delete + audit","Soft delete dan jejak audit"],["Impor data awal dari Excel","Impor data awal dari Excel"]]},
+  {n:"Pengaturan server XAMPP",m:1,o:[["Server lokal XAMPP", "Jalankan di XAMPP (Apache, PHP, MySQL/MariaDB) pada Windows; backend PHP dengan PDO dan prepared statement, folder aplikasi di htdocs"], ["Akses jaringan kantor (LAN)", "Aplikasi diakses dari komputer dan HP di jaringan yang sama lewat IP statis server; sertakan konfigurasi Apache dan firewall"], ["Database phpMyAdmin", "Sediakan file database.sql yang bisa diimpor lewat phpMyAdmin; konfigurasi host, port, nama database, user, dan password di satu file yang tidak bisa diakses publik"], ["Pengamanan XAMPP", "Beri password root MySQL, buat user database khusus, batasi akses phpMyAdmin hanya dari server, dan matikan tampilan error PHP"], ["Backup terjadwal", "Buat skrip .bat mysqldump dan salinan folder upload, dijadwalkan lewat Windows Task Scheduler"]]}]},
  {id:"sec",i:"🚀",t:"Keamanan dan Rilis",q:"Standar keamanan, pengujian, dan rilis?",groups:[
   {n:"Keamanan",m:1,o:[["Hash password","Password di-hash dengan bcrypt/argon2"],["HTTPS + CORS ketat","HTTPS dan CORS ketat"],["Rate limiting","Rate limiting pada login dan API"],["Anti XSS/CSRF/SQLi","Validasi input serta perlindungan XSS, CSRF, dan SQL injection"],["Upload dibatasi","Upload file dibatasi jenis dan ukuran, isi diverifikasi"],["Secrets di environment","Secret disimpan di environment, bukan di kode"]]},
   {n:"Pengujian dan rilis",m:1,o:[["Test plan + test case","Test plan dan tabel test case"],["Uji Android","Pengujian di browser Android"],["PWA","Dapat dipasang sebagai PWA",1],["Panduan deploy dari nol","Panduan deploy dari nol"],["Checklist go-live","Checklist go-live"],["Dokumentasi pengguna","Dokumentasi pengguna per role"]]}]}
@@ -815,6 +816,18 @@ create policy "project_hub_anon_all" on public.project_hub
  function tabNames(p){const a=String(p.plan?.login?.tabs||'').split(',').map(x=>x.trim()).filter(Boolean);return a.length?a:['Pengurus','Anggota']}
  function safeTxt(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
  function pageTabs(p){const d=p.plan?.mod||{},g=STEPS[3].groups,k=g.length-1;return [...new Set([...(d.c?.[k]||[]).map(j=>g[k].o[j]?.[0]),...String(d.tabs||'').split(',').map(x=>x.trim())].filter(Boolean))]}
+ function confirmList(p){const all=STEPS.map((_,i)=>stepPrompt(p,i)),t=all.join("\n"),c=[];
+  all.forEach((v,i)=>{if(v.includes("Belum dipilih"))c.push("Pilih opsi Tahap "+(i+1)+" - "+STEPS[i].t)});
+  const x=t.includes("XAMPP");
+  if(x&&/node|sqlite|supabase|python/i.test(p.tools||""))c.push("Konflik teknologi: "+p.tools+" atau XAMPP (PHP + MySQL)? Pilih salah satu");
+  if(x&&t.includes("Supabase Realtime"))c.push("Chat di XAMPP: setujui polling berkala sebagai pengganti WebSocket/Supabase Realtime");
+  if(!pageTabs(p).length)c.push("Tetapkan daftar tab halaman aplikasi");
+  if(p.category!=="Koperasi"&&t.includes("Anggota hanya"))c.push("Aturan menyebut Anggota: role mana yang dimaksud?");
+  if(p.category!=="Koperasi"&&t.includes("jurnal pembalik"))c.push("Apakah aplikasi ini punya transaksi keuangan (jurnal pembalik)?");
+  if(t.includes("persetujuan"))c.push("Tentukan tingkat persetujuan: siapa mengajukan dan siapa menyetujui");
+  if(t.includes("harus diimplementasikan sebagai tema"))c.push("Semua tema dibuat di versi awal, atau satu tema dulu?");
+  c.push("Daftar role dan akun awal","Jumlah pengguna dan perangkat yang dipakai","Ruang lingkup versi pertama (MVP)");
+  return c.map(v=>"- [ ] "+v).join("\n")}
  function stepPrompt(p,i){const st=STEPS[i],d=stepData(p,st.id),L=[];st.groups.forEach((g,gi)=>{const sel=(d.c?.[gi]||[]).map(j=>g.o[j]);if(sel.length)L.push(g.n+":\n"+sel.map(o=>"- "+o[1]).join("\n"))});if(st.id==="login"&&(d.c?.[0]||[]).includes(2))L.push("Tab login awal (bisa diubah admin): "+tabNames(p).join(", "));if(st.id==="mod"&&pageTabs(p).length)L.push("Daftar tab halaman awal, sesuai urutan:\n"+pageTabs(p).map((t,k)=>(k+1)+". "+t).join("\n")+"\nAdmin harus bisa menambah, mengganti nama, mengurutkan, menyembunyikan, dan menghapus tab, serta mengatur role yang boleh melihat tiap tab.");if(d.note)L.push("Catatan tambahan pemilik: "+d.note);return "TAHAP "+(i+1)+" - "+st.t+"\n"+(L.length?L.join("\n"):"Belum dipilih; usulkan 2-3 opsi terbaik beserta alasannya, lalu minta konfirmasi.")}
  function planBlock(p){return "Perencanaan bertahap:\n"+(p.category==="Koperasi"?"Acuan produk: aplikasi koperasi karyawan seperti Kopkarin. Gunakan sebagai pola modul dan alur kerja, bukan untuk menyalin tampilan, kode, atau merek.\n":"")+(p.category==="Kesehatan"?"Catatan privasi: data medis sangat sensitif. Akses rekam medis hanya untuk tenaga medis, dan laporan untuk manajemen hanya agregat tanpa membuka diagnosa pribadi.\n":"")+(p.category==="Pendidikan"?"Catatan privasi: data siswa dan nilai hanya dapat dilihat guru terkait, wali kelas, siswa, serta orang tua/wali yang bersangkutan.\n":"")+"Keputusan berikut mengikat. Jika ada tahap yang belum dipilih, usulkan opsi dan minta konfirmasi sebelum membangun.\n\n"+STEPS.map((_,i)=>stepPrompt(p,i)).join("\n\n")}
  const SPV=[{bg:'linear-gradient(135deg,#ffd6e7,#c9f0ff)',cd:'linear-gradient(145deg,#fff,#ffe3ee)',sh:'6px 8px 16px rgba(214,126,160,.35)',bd:'0',r:'22px',ink:'#4a2a45'},{bg:'linear-gradient(135deg,#ff7ac6,#8a6bff,#4facfe)',cd:'rgba(255,255,255,.24)',sh:'0 6px 20px rgba(20,10,70,.3)',bd:'1px solid rgba(255,255,255,.5)',r:'16px',ink:'#fff',dk:1},{bg:'#eceff6',cd:'#fff',sh:'0 2px 10px rgba(30,40,80,.1)',bd:'1px solid #e4e8f2',r:'18px',ink:'#1b2140'},{bg:'#fafafa',cd:'#fff',sh:'none',bd:'1px solid #e6e6e6',r:'8px',ink:'#111'},{bg:'#0a0614',cd:'rgba(20,10,40,.9)',sh:'0 0 14px rgba(0,240,255,.45)',bd:'1px solid #ff2bd6',r:'4px',ink:'#e9f6ff',f:"'Courier New',monospace",dk:1},{bg:'#e8eaff',cd:'#e8eaff',sh:'6px 6px 12px #c4c8e2,-6px -6px 12px #fff',bd:'0',r:'16px',ink:'#242b48'},{bg:'#008080',cd:'#c0c0c0',sh:'inset -1px -1px #404040,inset 1px 1px #fff,inset -2px -2px #808080',bd:'0',r:'0',ink:'#000',f:'Tahoma,sans-serif'},{bg:'#fff3c4',cd:'#fff',sh:'4px 4px 0 #111',bd:'3px solid #111',r:'6px',ink:'#111'},{bg:'#f4f1ea',cd:'#fff',sh:'none',bd:'2px solid #111',r:'0',ink:'#111',f:'Helvetica,Arial,sans-serif'},{bg:'linear-gradient(135deg,#e6d6b0,#cdb98e)',cd:'linear-gradient(#fbf6e9,#e9dfc6)',sh:'0 6px 12px rgba(60,40,10,.35),inset 0 1px 0 #fff',bd:'1px solid #b89f6a',r:'12px',ink:'#3b2a17'},{bg:'#cfe3f5',cd:'linear-gradient(145deg,#4aa3ff,#2f6fe0)',sh:'6px 8px 14px rgba(47,111,224,.4)',bd:'0',r:'20px',ink:'#fff',pi:'#1d2f55',dk:1},{bg:'#F2E6D6',cd:'#0F3D3A',sh:'0 4px 10px rgba(15,61,58,.3)',bd:'0',r:'18px',ink:'#F2E6D6',pi:'#0F3D3A',dk:1},{bg:'linear-gradient(135deg,#d9c8ff,#9ff0e0,#b7c7ff)',cd:'rgba(255,255,255,.55)',sh:'0 6px 22px rgba(124,92,240,.35)',bd:'1px solid rgba(255,255,255,.85)',r:'18px',ink:'#26214a'},{bg:'linear-gradient(160deg,#173a96,#0d1f5c)',cd:'linear-gradient(145deg,#f4f5ff,#e1e5fa)',sh:'6px 8px 16px rgba(4,12,50,.45)',bd:'0',r:'16px',ink:'#14214f',pi:'#fff'},{bg:'linear-gradient(135deg,#f7b8ec,#cdb9ff,#9fc4ff)',cd:'rgba(255,255,255,.6)',sh:'0 8px 22px rgba(140,110,230,.3)',bd:'1px solid rgba(255,255,255,.85)',r:'22px',ink:'#2c2457'}];
@@ -923,7 +936,7 @@ Prioritas: ${p.priority}
 Target: ${p.due||'Belum ditentukan'}
 Progres: ${p.progress??0}%
 Teknologi pilihan: ${p.tools||'Belum ditentukan'}
-Standar Tipografi Default Admin: Font ${appFont}, ukuran dasar ${appFs}px
+Standar Tipografi Default Admin (pilihan Tahap 1 lebih diutamakan): Font ${appFont}, ukuran dasar ${appFs}px
 
 Tujuan dan deskripsi:
 ${p.desc||'Belum diisi'}
@@ -999,12 +1012,12 @@ Berikan panduan dari nol: prasyarat hardware/software, instalasi, konfigurasi, d
 Sertakan struktur folder dan daftar file yang harus dibuat.
 
 ## 13. METODE KERJA
-Tahap 1: analisis dan blueprint.
-Tahap 2: arsitektur, database, dan keamanan.
-Tahap 3: UI/UX dan kerangka aplikasi.
-Tahap 4: implementasi per modul.
-Tahap 5: integrasi, pengujian, dan perbaikan.
-Tahap 6: deployment, dokumentasi, dan serah terima.
+Fase 1: analisis dan blueprint.
+Fase 2: arsitektur, database, dan keamanan.
+Fase 3: UI/UX dan kerangka aplikasi.
+Fase 4: implementasi per modul.
+Fase 5: integrasi, pengujian, dan perbaikan.
+Fase 6: deployment, dokumentasi, dan serah terima.
 Pada setiap tahap, jelaskan file yang dibuat/diubah, keputusan teknis, cara menjalankan, hasil pengujian, dan pekerjaan tersisa.
 Jika keluaran terlalu besar, pecah menjadi beberapa tahap tanpa merusak konsistensi.
 
@@ -1026,8 +1039,16 @@ M. Deployment, backup, dan pemeliharaan.
 N. Daftar file/source code.
 O. Checklist kesiapan produksi.
 
+## DAFTAR KONFIRMASI (CEKLIS)
+${confirmList(p)}
+
+Aturan ceklis:
+- Di balasan pertama, tampilkan ceklis ini, beri nomor, dan sertakan saran jawaban tiap butir.
+- Tandai [x] hanya setelah pemilik proyek menjawab. Jangan menebak.
+- Setiap permintaan perubahan berikutnya dicatat di CEKLIS PERUBAHAN: "- [ ] nomor, isi perubahan, file terdampak, versi". Tandai [x] setelah selesai diuji, dan tampilkan ceklis terbaru di setiap balasan.
+
 ## MULAI
-Mulai dari Tahap 1. Tampilkan pemahaman kebutuhan, daftar informasi yang belum ada, potensi konflik, dan pertanyaan klarifikasi. Jangan langsung membuat kode sebelum spesifikasi disepakati. Setelah disepakati, keluaran pertama adalah kerangka web app sesuai keputusan di bagian KEPUTUSAN PEMILIK PROYEK, lalu lanjutkan modul demi modul.`;
+Mulai dari Fase 1. Tampilkan pemahaman kebutuhan, daftar informasi yang belum ada, potensi konflik, dan pertanyaan klarifikasi. Jangan langsung membuat kode sebelum spesifikasi disepakati. Setelah disepakati, keluaran pertama adalah kerangka web app sesuai keputusan di bagian KEPUTUSAN PEMILIK PROYEK, lalu lanjutkan modul demi modul.`;
  }
  function openPrompt(id){openWz(id,STEPS.length)}
 
